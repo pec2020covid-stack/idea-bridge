@@ -1,0 +1,156 @@
+role_id,role_name,skill_id,skill_name,importance,source
+R01,Software Engineer,S001,Python,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S003,Java,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S006,Data structures and algorithms,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S007,Object-oriented programming,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S005,Git and version control,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S008,SQL,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S046,Backend APIs (Flask/FastAPI),0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S047,Software testing,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S051,Requirements and UML design,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S045,Web development (HTML/CSS/JS),0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S092,Problem solving,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R01,Software Engineer,S091,Teamwork,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S001,Python,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S014,Machine learning (scikit-learn),1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S015,Deep learning (PyTorch/TensorFlow),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S016,Model evaluation and validation,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S017,Feature engineering,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S012,Pandas and NumPy,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S021,MLOps and model deployment,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S005,Git and version control,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S011,Statistics and probability,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R02,Machine Learning Engineer,S049,Docker and containers,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S001,Python,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S011,Statistics and probability,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S008,SQL,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S009,Data preprocessing and cleaning,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S010,Data visualization,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S012,Pandas and NumPy,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S014,Machine learning (scikit-learn),0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S016,Model evaluation and validation,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S089,Technical writing,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R03,Data Scientist,S090,Presentation,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S001,Python,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S008,SQL,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S013,Big data tools (Spark),0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S009,Data preprocessing and cleaning,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S048,Cloud platforms (AWS/Azure/GCP),0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S049,Docker and containers,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S050,CI/CD,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S005,Git and version control,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R04,Data Engineer,S012,Pandas and NumPy,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S032,Network security fundamentals,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S033,Intrusion detection,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S034,Cryptography basics,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S035,Malware and phishing analysis,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S036,Linux and system administration,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S037,"Security tools (Wireshark, Nmap)",0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S038,TCP/IP networking,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S001,Python,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R05,Cybersecurity Analyst,S089,Technical writing,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R06,Network Engineer,S038,TCP/IP networking,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R06,Network Engineer,S039,Routing and switching,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R06,Network Engineer,S040,Wireless protocols (Wi-Fi/BLE/LoRa/Zigbee),0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R06,Network Engineer,S044,Network simulation (NS-3/Packet Tracer),0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R06,Network Engineer,S032,Network security fundamentals,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R06,Network Engineer,S036,Linux and system administration,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R06,Network Engineer,S092,Problem solving,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R07,Cloud / DevOps Engineer,S048,Cloud platforms (AWS/Azure/GCP),1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R07,Cloud / DevOps Engineer,S049,Docker and containers,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R07,Cloud / DevOps Engineer,S050,CI/CD,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R07,Cloud / DevOps Engineer,S036,Linux and system administration,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R07,Cloud / DevOps Engineer,S005,Git and version control,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R07,Cloud / DevOps Engineer,S001,Python,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R07,Cloud / DevOps Engineer,S038,TCP/IP networking,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S002,C/C++,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S053,Arduino,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S054,ESP32,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S055,STM32/ARM microcontrollers,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S056,RTOS,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S057,UART/I2C/SPI protocols,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S058,Sensor interfacing,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S067,"Lab instruments (oscilloscope, multimeter)",0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S068,Soldering and hardware debugging,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R08,Embedded Systems Engineer,S069,Digital logic design,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S001,Python,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S022,Text preprocessing and tokenization,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S023,Transformers and LLMs,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S024,Text classification,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S026,Information retrieval and embeddings,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S015,Deep learning (PyTorch/TensorFlow),0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S016,Model evaluation and validation,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R09,NLP Engineer,S014,Machine learning (scikit-learn),0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S001,Python,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S027,Image processing (OpenCV),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S028,CNNs for image classification,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S029,Object detection (YOLO),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S030,Image segmentation,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S015,Deep learning (PyTorch/TensorFlow),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S031,Dataset annotation,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R10,Computer Vision Engineer,S016,Model evaluation and validation,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R11,Power Systems Engineer,S070,Power systems analysis,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R11,Power Systems Engineer,S076,Power-flow tools (ETAP/PowerWorld/pandapower),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R11,Power Systems Engineer,S077,Protection and grid standards,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R11,Power Systems Engineer,S075,MATLAB/Simulink power modelling,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R11,Power Systems Engineer,S072,Electrical machines and motor control,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R11,Power Systems Engineer,S011,Statistics and probability,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R11,Power Systems Engineer,S089,Technical writing,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R12,Renewable Energy Engineer,S073,Solar PV system design,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R12,Renewable Energy Engineer,S074,Battery management systems,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R12,Renewable Energy Engineer,S071,Power electronics and converters,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R12,Renewable Energy Engineer,S075,MATLAB/Simulink power modelling,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R12,Renewable Energy Engineer,S070,Power systems analysis,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R12,Renewable Energy Engineer,S018,Time-series forecasting,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R13,Power Electronics Engineer,S071,Power electronics and converters,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R13,Power Electronics Engineer,S063,SPICE/LTspice/Proteus simulation,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R13,Power Electronics Engineer,S064,PCB design (KiCad/Altium),0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R13,Power Electronics Engineer,S078,PID control and tuning,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R13,Power Electronics Engineer,S072,Electrical machines and motor control,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R13,Power Electronics Engineer,S067,"Lab instruments (oscilloscope, multimeter)",0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R13,Power Electronics Engineer,S062,"Analog circuit design (op-amps, filters)",0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R14,Control and Automation Engineer,S078,PID control and tuning,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R14,Control and Automation Engineer,S079,State-space modelling,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R14,Control and Automation Engineer,S082,PLC and SCADA basics,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R14,Control and Automation Engineer,S083,Simulink control design,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R14,Control and Automation Engineer,S058,Sensor interfacing,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R14,Control and Automation Engineer,S004,MATLAB,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R15,VLSI / FPGA Engineer,S065,Verilog/VHDL,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R15,VLSI / FPGA Engineer,S066,FPGA toolchains (Vivado/Quartus),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R15,VLSI / FPGA Engineer,S069,Digital logic design,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R15,VLSI / FPGA Engineer,S063,SPICE/LTspice/Proteus simulation,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R15,VLSI / FPGA Engineer,S002,C/C++,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R15,VLSI / FPGA Engineer,S092,Problem solving,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R16,Signal Processing Engineer,S084,Digital filtering,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R16,Signal Processing Engineer,S085,FFT and spectral analysis,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R16,Signal Processing Engineer,S088,Signal feature extraction,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R16,Signal Processing Engineer,S004,MATLAB,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R16,Signal Processing Engineer,S001,Python,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R16,Signal Processing Engineer,S041,Modulation and communication theory,0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R16,Signal Processing Engineer,S087,Audio and vibration analysis,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R17,IoT Engineer,S054,ESP32,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R17,IoT Engineer,S058,Sensor interfacing,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R17,IoT Engineer,S059,MQTT and IoT cloud,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R17,IoT Engineer,S040,Wireless protocols (Wi-Fi/BLE/LoRa/Zigbee),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R17,IoT Engineer,S002,C/C++,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R17,IoT Engineer,S048,Cloud platforms (AWS/Azure/GCP),0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R17,IoT Engineer,S001,Python,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R18,Robotics Engineer,S080,ROS,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R18,Robotics Engineer,S081,Robot kinematics,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R18,Robotics Engineer,S078,PID control and tuning,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R18,Robotics Engineer,S058,Sensor interfacing,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R18,Robotics Engineer,S002,C/C++,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R18,Robotics Engineer,S001,Python,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R18,Robotics Engineer,S027,Image processing (OpenCV),0.5,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R19,Communications / RF Engineer,S041,Modulation and communication theory,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R19,Communications / RF Engineer,S043,RF and antenna basics,0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R19,Communications / RF Engineer,S042,Software-defined radio,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R19,Communications / RF Engineer,S040,Wireless protocols (Wi-Fi/BLE/LoRa/Zigbee),0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R19,Communications / RF Engineer,S004,MATLAB,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R19,Communications / RF Engineer,S085,FFT and spectral analysis,0.6,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R20,Electronics / Hardware Design Engineer,S061,Circuit analysis,1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R20,Electronics / Hardware Design Engineer,S062,"Analog circuit design (op-amps, filters)",1.0,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R20,Electronics / Hardware Design Engineer,S064,PCB design (KiCad/Altium),0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R20,Electronics / Hardware Design Engineer,S063,SPICE/LTspice/Proteus simulation,0.8,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R20,Electronics / Hardware Design Engineer,S067,"Lab instruments (oscilloscope, multimeter)",0.9,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date
+R20,Electronics / Hardware Design Engineer,S068,Soldering and hardware debugging,0.7,Team-curated list informed by O*NET OnLine and ESCO occupation descriptions; verify and cite with access date

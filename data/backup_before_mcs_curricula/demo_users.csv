@@ -1,0 +1,9 @@
+user_id,username,role,anon_student_id
+U01,student_demo1,student,EE001
+U02,student_demo2,student,EE002
+U03,student_demo3,student,EE003
+U04,student_demo4,student,EE004
+U05,student_demo5,student,EE005
+U06,student_cs_demo,student,CS001
+U07,advisor_demo,advisor,
+U08,admin_demo,admin,

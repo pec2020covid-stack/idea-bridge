@@ -1,0 +1,9 @@
+anon_student_id,program,batch,current_semester,interests,career_preference,test_purpose,data_class
+EE001,EE,2023,5,"embedded systems, IoT, smart energy",Embedded Systems Engineer,"Regular progress, currently in semester 5",Synthetic
+EE002,EE,2023,5,"machine learning, signal processing",Machine Learning Engineer,Failed and repeated courses; one prerequisite still failed; one missing grade,Synthetic
+EE003,EE,2026,1,robotics,Robotics Engineer,New student with no records,Synthetic
+EE004,EE,2022,8,"power systems, renewable energy",Power Systems Engineer,All requirements completed,Synthetic
+EE005,EE,2023,6,"communications, SDR",Communications / RF Engineer,Contains an invalid course code and a withdrawal,Synthetic
+CS001,CS,2023,5,"NLP, cybersecurity",NLP Engineer,CS limited-extension demo,Synthetic
+SE001,SE,2023,5,"full-stack web, AI, cloud DevOps",Software Engineer,MCS BE Software Engineering (Sem 5) demo,Synthetic
+IS001,IS,2023,5,"network security, cryptography, malware analysis",Cybersecurity Analyst,MCS BE Information Security (Sem 5) demo,Synthetic

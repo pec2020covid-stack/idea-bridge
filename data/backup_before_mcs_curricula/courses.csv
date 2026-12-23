@@ -1,0 +1,76 @@
+program,course_code,course_title,credits,type,semester_offered,source
+EE,EE-101,Linear Circuit Analysis,4,core,1,Synthetic MCS-like (replace with official MCS catalog)
+EE,CS-101,Programming Fundamentals,4,core,1,Synthetic MCS-like (replace with official MCS catalog)
+EE,MA-101,Calculus and Analytical Geometry,3,core,1,Synthetic MCS-like (replace with official MCS catalog)
+EE,PH-101,Applied Physics,4,core,1,Synthetic MCS-like (replace with official MCS catalog)
+EE,HU-101,Functional English,3,core,1,Synthetic MCS-like (replace with official MCS catalog)
+EE,HU-102,Islamic Studies / Ethics,2,core,1,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-102,Electrical Network Analysis,4,core,2,Synthetic MCS-like (replace with official MCS catalog)
+EE,CS-102,Object Oriented Programming,4,core,2,Synthetic MCS-like (replace with official MCS catalog)
+EE,MA-102,Linear Algebra,3,core,2,Synthetic MCS-like (replace with official MCS catalog)
+EE,MA-103,Multivariable Calculus,3,core,2,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-103,Workshop Practice,1,core,2,Synthetic MCS-like (replace with official MCS catalog)
+EE,HU-103,Pakistan Studies,2,core,2,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-201,Electronic Devices and Circuits,4,core,3,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-202,Digital Logic Design,4,core,3,Synthetic MCS-like (replace with official MCS catalog)
+EE,MA-201,Differential Equations,3,core,3,Synthetic MCS-like (replace with official MCS catalog)
+EE,CS-201,Data Structures and Algorithms,4,core,3,Synthetic MCS-like (replace with official MCS catalog)
+EE,HU-201,Communication Skills,3,core,3,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-204,Signals and Systems,4,core,4,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-205,Electronic Circuit Design,4,core,4,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-206,Electromagnetic Field Theory,3,core,4,Synthetic MCS-like (replace with official MCS catalog)
+EE,MA-202,Probability and Statistics,3,core,4,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-207,Electrical Machines,4,core,4,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-301,Microprocessors and Interfacing,4,core,5,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-302,Communication Systems,4,core,5,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-303,Control Systems,4,core,5,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-304,Instrumentation and Measurements,4,core,5,Synthetic MCS-like (replace with official MCS catalog)
+EE,MA-301,Complex Variables and Transforms,3,core,5,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-305,Digital Signal Processing,4,core,6,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-306,Power Electronics,4,core,6,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-307,Power Systems Analysis,3,core,6,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-308,Embedded Systems,4,core,6,Synthetic MCS-like (replace with official MCS catalog)
+EE,MS-301,Engineering Economics,3,core,6,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-401,Final Year Project Part I,3,core,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,HU-401,Professional Ethics,3,core,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,MS-401,Entrepreneurship,2,core,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-402,Final Year Project Part II,3,core,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,MS-402,Project Management,3,core,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-411,Machine Learning for Engineers,3,elective,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-412,Wireless Communications,3,elective,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-413,Renewable Energy Systems,3,elective,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-414,VLSI Design,3,elective,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-415,FPGA-Based System Design,3,elective,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-416,Robotics,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-417,Digital Control Systems,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-418,Internet of Things,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-419,Computer Networks,3,elective,7,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-420,Antenna and Microwave Engineering,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-421,Biomedical Instrumentation,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-422,Deep Learning,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-423,Smart Grid Technologies,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+EE,EE-424,Computer Vision,3,elective,8,Synthetic MCS-like (replace with official MCS catalog)
+CS,CS-101,Programming Fundamentals,4,core,1,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,MA-101,Calculus and Analytical Geometry,3,core,1,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,HU-101,Functional English,3,core,1,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-110,Discrete Structures,3,core,1,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-102,Object Oriented Programming,4,core,2,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,MA-102,Linear Algebra,3,core,2,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-201,Data Structures and Algorithms,4,core,3,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-202,Database Systems,4,core,3,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-203,Computer Organization and Assembly,3,core,3,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,MA-202,Probability and Statistics,3,core,4,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-301,Operating Systems,4,core,4,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-302,Software Engineering,3,core,4,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-303,Computer Networks,4,core,5,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-304,Design and Analysis of Algorithms,3,core,5,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-305,Artificial Intelligence,3,core,5,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-306,Web Engineering,3,core,6,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-401,Machine Learning,3,core,6,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-490,Final Year Project Part I,3,core,7,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-491,Final Year Project Part II,3,core,8,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-402,Information Security,3,elective,7,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-403,Cloud Computing,3,elective,7,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-404,Natural Language Processing,3,elective,8,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-405,Computer Vision,3,elective,8,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"
+CS,CS-406,Deep Learning,3,elective,8,"Synthetic MCS-like (replace with official MCS catalog); LIMITED CS extension, not a full degree"

@@ -1,0 +1,18 @@
+# private / generated
+private_data/*
+!private_data/README.md
+pathfinder.db
+*.db
+models/embeddings_cache/*
+!models/embeddings_cache/.gitkeep
+data/arxiv_training/
+.env
+.streamlit/secrets.toml
+
+# Python / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.vscode/
+.DS_Store

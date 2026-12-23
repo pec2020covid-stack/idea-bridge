@@ -1,0 +1,96 @@
+skill_id,skill_name,category,description,related_courses,related_career_roles,related_fyp_domains
+S001,Python,Programming,"General-purpose language used for data, ML, scripting and automation",CS-101; CS-201; CS-305; EE-411,Software Engineer; Machine Learning Engineer; Data Scientist; Data Engineer; Cybersecurity Analyst; Cloud / DevOps Engineer; NLP Engineer; Computer Vision Engineer; Signal Processing Engineer; IoT Engineer; Robotics Engineer,AI/ML; Software; Embedded
+S002,C/C++,Programming,Systems and microcontroller programming language,CS-101; CS-102; CS-203; EE-301; EE-308,Embedded Systems Engineer; VLSI / FPGA Engineer; IoT Engineer; Robotics Engineer,AI/ML; Software; Embedded
+S003,Java,Programming,Object-oriented language used in enterprise and Android development,CS-102,Software Engineer,AI/ML; Software; Embedded
+S004,MATLAB,Programming,Numerical computing environment used for engineering analysis,EE-204; EE-302; EE-303; EE-305,Control and Automation Engineer; Signal Processing Engineer; Communications / RF Engineer,AI/ML; Software; Embedded
+S005,Git and version control,Programming,Tracking code changes and collaborating through GitHub,CS-102,Software Engineer; Machine Learning Engineer; Data Engineer; Cloud / DevOps Engineer,AI/ML; Software; Embedded
+S006,Data structures and algorithms,Programming,"Arrays, trees, graphs, sorting, searching and complexity",CS-201; CS-304,Software Engineer,AI/ML; Software; Embedded
+S007,Object-oriented programming,Programming,"Classes, inheritance, encapsulation and design patterns",CS-102,Software Engineer,AI/ML; Software; Embedded
+S008,SQL,Data and Databases,Querying and managing relational databases,CS-202,Software Engineer; Data Scientist; Data Engineer,Data Science; AI/ML
+S009,Data preprocessing and cleaning,Data and Databases,"Handling missing values, outliers, encoding and scaling",,Data Scientist; Data Engineer,Data Science; AI/ML
+S010,Data visualization,Data and Databases,"Charts and dashboards with Matplotlib, Plotly or Power BI",,Data Scientist,Data Science; AI/ML
+S011,Statistics and probability,Data and Databases,"Distributions, hypothesis testing, estimation",MA-102; MA-202,Machine Learning Engineer; Data Scientist; Power Systems Engineer,Data Science; AI/ML
+S012,Pandas and NumPy,Data and Databases,Python libraries for tabular and numeric data,CS-401; EE-411,Machine Learning Engineer; Data Scientist; Data Engineer,Data Science; AI/ML
+S013,Big data tools (Spark),Data and Databases,Distributed processing of large datasets,,Data Engineer,Data Science; AI/ML
+S014,Machine learning (scikit-learn),Machine Learning and AI,Classical supervised and unsupervised learning,CS-305; CS-401; EE-411,Machine Learning Engineer; Data Scientist; NLP Engineer,AI/ML; Data Science
+S015,Deep learning (PyTorch/TensorFlow),Machine Learning and AI,"Neural networks, training loops and GPUs",CS-406; EE-422,Machine Learning Engineer; NLP Engineer; Computer Vision Engineer,AI/ML; Data Science
+S016,Model evaluation and validation,Machine Learning and AI,"Train/test splits, cross-validation, metrics, leakage checks",CS-401; CS-406; EE-411; EE-422,Machine Learning Engineer; Data Scientist; NLP Engineer; Computer Vision Engineer,AI/ML; Data Science
+S017,Feature engineering,Machine Learning and AI,Creating informative input features from raw data,EE-411,Machine Learning Engineer,AI/ML; Data Science
+S018,Time-series forecasting,Machine Learning and AI,"Forecasting models such as ARIMA, gradient boosting and LSTM",EE-423,Renewable Energy Engineer,AI/ML; Data Science
+S019,Explainable AI (SHAP/LIME),Machine Learning and AI,Explaining model predictions to users,,,AI/ML; Data Science
+S020,TinyML / edge AI,Machine Learning and AI,Running small ML models on microcontrollers or phones,,,AI/ML; Data Science
+S021,MLOps and model deployment,Machine Learning and AI,"Packaging, serving and monitoring ML models",,Machine Learning Engineer,AI/ML; Data Science
+S022,Text preprocessing and tokenization,Natural Language Processing,"Cleaning, normalising and tokenising text",CS-404,NLP Engineer,NLP; AI/ML
+S023,Transformers and LLMs,Natural Language Processing,BERT-style and generative transformer models,CS-404,NLP Engineer,NLP; AI/ML
+S024,Text classification,Natural Language Processing,"Spam, sentiment, topic and intent classification",CS-404,NLP Engineer,NLP; AI/ML
+S025,Speech processing,Natural Language Processing,"Audio features, keyword spotting and speech recognition",,,NLP; AI/ML
+S026,Information retrieval and embeddings,Natural Language Processing,"TF-IDF, sentence embeddings and semantic search",CS-404,NLP Engineer,NLP; AI/ML
+S027,Image processing (OpenCV),Computer Vision,"Filtering, thresholding, contours and transforms",CS-405; EE-424,Computer Vision Engineer; Robotics Engineer,Computer Vision; AI/ML
+S028,CNNs for image classification,Computer Vision,Convolutional neural networks and transfer learning,CS-405; EE-422; EE-424,Computer Vision Engineer,Computer Vision; AI/ML
+S029,Object detection (YOLO),Computer Vision,Detecting and localising objects in images or video,CS-405; EE-424,Computer Vision Engineer,Computer Vision; AI/ML
+S030,Image segmentation,Computer Vision,Pixel-level labelling of images,,Computer Vision Engineer,Computer Vision; AI/ML
+S031,Dataset annotation,Computer Vision,Labelling images with tools such as Roboflow or CVAT,,Computer Vision Engineer,Computer Vision; AI/ML
+S032,Network security fundamentals,Cybersecurity,"Firewalls, VPNs, attacks and defences",CS-402,Cybersecurity Analyst; Network Engineer,Cybersecurity; Networks
+S033,Intrusion detection,Cybersecurity,Signature and anomaly-based detection of attacks,,Cybersecurity Analyst,Cybersecurity; Networks
+S034,Cryptography basics,Cybersecurity,"Hashing, symmetric and public-key encryption",CS-402,Cybersecurity Analyst,Cybersecurity; Networks
+S035,Malware and phishing analysis,Cybersecurity,"Analysing malicious files, URLs and messages",,Cybersecurity Analyst,Cybersecurity; Networks
+S036,Linux and system administration,Cybersecurity,"Shell, permissions, services and logs",CS-301,Cybersecurity Analyst; Network Engineer; Cloud / DevOps Engineer,Cybersecurity; Networks
+S037,"Security tools (Wireshark, Nmap)",Cybersecurity,Packet capture and network scanning tools,CS-402,Cybersecurity Analyst,Cybersecurity; Networks
+S038,TCP/IP networking,Networks and Communications,"Addressing, transport protocols and sockets",CS-303; EE-419,Cybersecurity Analyst; Network Engineer; Cloud / DevOps Engineer,Networks; Communications; IoT
+S039,Routing and switching,Networks and Communications,"Routing protocols, VLANs and switching",CS-303; EE-419,Network Engineer,Networks; Communications; IoT
+S040,Wireless protocols (Wi-Fi/BLE/LoRa/Zigbee),Networks and Communications,Short and long-range wireless links,EE-412; EE-418,Network Engineer; IoT Engineer; Communications / RF Engineer,Networks; Communications; IoT
+S041,Modulation and communication theory,Networks and Communications,"AM/FM, digital modulation, noise and BER",EE-302; EE-412,Signal Processing Engineer; Communications / RF Engineer,Networks; Communications; IoT
+S042,Software-defined radio,Networks and Communications,GNU Radio and SDR hardware such as RTL-SDR,,Communications / RF Engineer,Networks; Communications; IoT
+S043,RF and antenna basics,Networks and Communications,"Transmission lines, antennas and link budgets",EE-206; EE-412; EE-420,Communications / RF Engineer,Networks; Communications; IoT
+S044,Network simulation (NS-3/Packet Tracer),Networks and Communications,Simulating network topologies and traffic,EE-419,Network Engineer,Networks; Communications; IoT
+S045,Web development (HTML/CSS/JS),Software Engineering and Cloud,Building front-end web pages,CS-306,Software Engineer,Software; Cloud
+S046,Backend APIs (Flask/FastAPI),Software Engineering and Cloud,Creating REST APIs and server logic,CS-306,Software Engineer,Software; Cloud
+S047,Software testing,Software Engineering and Cloud,"Unit, integration and acceptance testing",CS-302,Software Engineer,Software; Cloud
+S048,Cloud platforms (AWS/Azure/GCP),Software Engineering and Cloud,"Using cloud compute, storage and services",CS-403,Data Engineer; Cloud / DevOps Engineer; IoT Engineer,Software; Cloud
+S049,Docker and containers,Software Engineering and Cloud,Packaging applications into containers,CS-403,Machine Learning Engineer; Data Engineer; Cloud / DevOps Engineer,Software; Cloud
+S050,CI/CD,Software Engineering and Cloud,"Automated build, test and deployment pipelines",CS-403,Data Engineer; Cloud / DevOps Engineer,Software; Cloud
+S051,Requirements and UML design,Software Engineering and Cloud,"Use cases, user stories and UML diagrams",CS-302,Software Engineer,Software; Cloud
+S052,Mobile app development,Software Engineering and Cloud,Android/Flutter application development,,,Software; Cloud
+S053,Arduino,Embedded Systems and IoT,Arduino boards and IDE for rapid prototyping,EE-301,Embedded Systems Engineer,Embedded/IoT; Robotics
+S054,ESP32,Embedded Systems and IoT,Wi-Fi/BLE microcontroller for IoT devices,EE-308; EE-418,Embedded Systems Engineer; IoT Engineer,Embedded/IoT; Robotics
+S055,STM32/ARM microcontrollers,Embedded Systems and IoT,ARM Cortex-M programming with HAL/registers,EE-308,Embedded Systems Engineer,Embedded/IoT; Robotics
+S056,RTOS,Embedded Systems and IoT,Real-time operating systems such as FreeRTOS,EE-308,Embedded Systems Engineer,Embedded/IoT; Robotics
+S057,UART/I2C/SPI protocols,Embedded Systems and IoT,Serial communication between chips and sensors,EE-301; EE-308,Embedded Systems Engineer,Embedded/IoT; Robotics
+S058,Sensor interfacing,Embedded Systems and IoT,Reading and calibrating analog and digital sensors,EE-301; EE-304,Embedded Systems Engineer; Control and Automation Engineer; IoT Engineer; Robotics Engineer,Embedded/IoT; Robotics
+S059,MQTT and IoT cloud,Embedded Systems and IoT,Publishing sensor data to brokers and dashboards,EE-418,IoT Engineer,Embedded/IoT; Robotics
+S060,Raspberry Pi and embedded Linux,Embedded Systems and IoT,Single-board computers running Linux,EE-418,,Embedded/IoT; Robotics
+S061,Circuit analysis,"Electronics, VLSI and Hardware","KVL/KCL, Thevenin, transient and AC analysis",EE-101; EE-102,Electronics / Hardware Design Engineer,Electronics; VLSI; Embedded/IoT
+S062,"Analog circuit design (op-amps, filters)","Electronics, VLSI and Hardware","Amplifiers, active filters and signal conditioning",EE-201; EE-205; EE-421,Power Electronics Engineer; Electronics / Hardware Design Engineer,Electronics; VLSI; Embedded/IoT
+S063,SPICE/LTspice/Proteus simulation,"Electronics, VLSI and Hardware",Simulating circuits before building them,EE-102; EE-201; EE-205; EE-306,Power Electronics Engineer; VLSI / FPGA Engineer; Electronics / Hardware Design Engineer,Electronics; VLSI; Embedded/IoT
+S064,PCB design (KiCad/Altium),"Electronics, VLSI and Hardware",Schematic capture and board layout,EE-205,Power Electronics Engineer; Electronics / Hardware Design Engineer,Electronics; VLSI; Embedded/IoT
+S065,Verilog/VHDL,"Electronics, VLSI and Hardware",Hardware description languages and testbenches,EE-202; EE-414; EE-415,VLSI / FPGA Engineer,Electronics; VLSI; Embedded/IoT
+S066,FPGA toolchains (Vivado/Quartus),"Electronics, VLSI and Hardware","Synthesis, implementation and timing on FPGAs",EE-415,VLSI / FPGA Engineer,Electronics; VLSI; Embedded/IoT
+S067,"Lab instruments (oscilloscope, multimeter)","Electronics, VLSI and Hardware",Measuring and debugging circuits,EE-101; EE-103; EE-201; EE-304; PH-101,Embedded Systems Engineer; Power Electronics Engineer; Electronics / Hardware Design Engineer,Electronics; VLSI; Embedded/IoT
+S068,Soldering and hardware debugging,"Electronics, VLSI and Hardware",Assembling and troubleshooting prototypes,EE-103,Embedded Systems Engineer; Electronics / Hardware Design Engineer,Electronics; VLSI; Embedded/IoT
+S069,Digital logic design,"Electronics, VLSI and Hardware","Combinational and sequential logic, FSMs",CS-203; EE-202; EE-414,Embedded Systems Engineer; VLSI / FPGA Engineer,Electronics; VLSI; Embedded/IoT
+S070,Power systems analysis,Power and Energy,"Load flow, faults and stability",EE-307; EE-423,Power Systems Engineer; Renewable Energy Engineer,Power/Energy; Renewable
+S071,Power electronics and converters,Power and Energy,"DC-DC converters, inverters and rectifiers",EE-306,Renewable Energy Engineer; Power Electronics Engineer,Power/Energy; Renewable
+S072,Electrical machines and motor control,Power and Energy,"Motors, generators and drives",EE-207,Power Systems Engineer; Power Electronics Engineer,Power/Energy; Renewable
+S073,Solar PV system design,Power and Energy,"PV sizing, MPPT and system layout",EE-413,Renewable Energy Engineer,Power/Energy; Renewable
+S074,Battery management systems,Power and Energy,"SoC/SoH estimation, cell balancing and protection",EE-413,Renewable Energy Engineer,Power/Energy; Renewable
+S075,MATLAB/Simulink power modelling,Power and Energy,Simulating power and energy systems,EE-307,Power Systems Engineer; Renewable Energy Engineer,Power/Energy; Renewable
+S076,Power-flow tools (ETAP/PowerWorld/pandapower),Power and Energy,Software for grid studies,EE-307; EE-423,Power Systems Engineer,Power/Energy; Renewable
+S077,Protection and grid standards,Power and Energy,"Relays, protection schemes and standards awareness",,Power Systems Engineer,Power/Energy; Renewable
+S078,PID control and tuning,Control and Robotics,Designing and tuning feedback controllers,EE-303; EE-416,Power Electronics Engineer; Control and Automation Engineer; Robotics Engineer,Control/Robotics; Embedded/IoT
+S079,State-space modelling,Control and Robotics,"Modern control, observers and LQR",EE-303; EE-417,Control and Automation Engineer,Control/Robotics; Embedded/IoT
+S080,ROS,Control and Robotics,Robot Operating System for robot software,EE-416,Robotics Engineer,Control/Robotics; Embedded/IoT
+S081,Robot kinematics,Control and Robotics,Forward and inverse kinematics of manipulators,EE-416,Robotics Engineer,Control/Robotics; Embedded/IoT
+S082,PLC and SCADA basics,Control and Robotics,Industrial automation and supervisory control,,Control and Automation Engineer,Control/Robotics; Embedded/IoT
+S083,Simulink control design,Control and Robotics,Modelling and simulating control loops,EE-303; EE-417,Control and Automation Engineer,Control/Robotics; Embedded/IoT
+S084,Digital filtering,Signal Processing,FIR/IIR filter design and implementation,EE-204; EE-305,Signal Processing Engineer,Signal Processing; Biomedical; Communications
+S085,FFT and spectral analysis,Signal Processing,Frequency-domain analysis of signals,EE-204; EE-305,Signal Processing Engineer; Communications / RF Engineer,Signal Processing; Biomedical; Communications
+S086,Biomedical signal processing (ECG/EMG),Signal Processing,Processing physiological signals (no diagnosis),EE-421,,Signal Processing; Biomedical; Communications
+S087,Audio and vibration analysis,Signal Processing,Analysing sound and machine vibration,,Signal Processing Engineer,Signal Processing; Biomedical; Communications
+S088,Signal feature extraction,Signal Processing,"Time, frequency and wavelet features for ML",EE-305,Signal Processing Engineer,Signal Processing; Biomedical; Communications
+S089,Technical writing,Soft Skills,"Reports, documentation and papers",CS-491; EE-401; EE-402; HU-101; HU-201,Data Scientist; Cybersecurity Analyst; Power Systems Engineer,All domains
+S090,Presentation,Soft Skills,Presenting work clearly to an audience,CS-491; EE-402; HU-101; HU-201; MS-401,Data Scientist,All domains
+S091,Teamwork,Soft Skills,Working effectively in a team,EE-401; HU-201,Software Engineer,All domains
+S092,Problem solving,Soft Skills,Breaking problems down and finding solutions,CS-101; CS-110; MA-101,Software Engineer; Network Engineer; VLSI / FPGA Engineer,All domains
+S093,Project management,Soft Skills,"Planning, scheduling and tracking work",CS-302; CS-490; EE-401; EE-402; MS-301; MS-401; MS-402,,All domains
+S094,Literature review,Soft Skills,"Finding, reading and summarising research",CS-490; EE-401,,All domains
+S095,Research ethics and data privacy,Soft Skills,"Consent, licensing and privacy-aware data use",HU-102; HU-401,,All domains

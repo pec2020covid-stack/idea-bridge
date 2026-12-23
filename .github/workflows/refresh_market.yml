@@ -1,0 +1,46 @@
+name: Daily Live Market Refresh
+
+on:
+  schedule:
+    # Runs every day at 04:00 UTC (09:00 AM PKT)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-market:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight refresh dependencies
+        run: pip install --no-cache-dir pandas requests
+
+      - name: Refresh live public job-API skill snapshot
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: python scripts/refresh_market_data.py --force
+
+      - name: Validate all 19 data catalogs
+        run: python scripts/validate_data.py
+
+      - name: Commit updated market snapshot if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/market_live_skills.csv; then
+            git add data/market_live_skills.csv
+            git commit -m "chore(market): refresh live public job-API skill snapshot"
+            git push
+          else
+            echo "No changes in data/market_live_skills.csv."
+          fi

@@ -1,0 +1,361 @@
+idea_id,title,catalog_domain,predicted_domain,confidence_pct
+F01,Smart home energy monitoring with ESP32 and a dashboard,Embedded/IoT; Power/Energy,Control and Power Systems,35.3
+F02,Short-term electricity load forecasting using machine learning,Power/Energy; AI/ML,Control and Power Systems,46.8
+F03,Dual-axis solar tracker with fault monitoring,Renewable energy; Control/Robotics,Control and Power Systems,52.4
+F04,Transmission-line fault classification using signal features,Power/Energy; Signal Processing; AI/ML,Control and Power Systems,37.1
+F05,MPPT controller simulation and prototype for small PV systems,Power electronics; Renewable energy,Control and Power Systems,69.8
+F06,Battery state-of-charge estimation,Power/Energy; AI/ML,Control and Power Systems,61.8
+F07,Predictive maintenance of motors using vibration data,Condition monitoring; AI/ML; Signal Processing,Signal Processing,25.9
+F08,PID-controlled line-following and obstacle-avoiding robot,Control/Robotics; Embedded/IoT,Robotics,62.4
+F09,ECG signal filtering and heart-rate detection (signal-processing demo only),Biomedical; Signal Processing,Signal Processing,84.4
+F10,LoRa-based remote environmental sensing network,Communications; Embedded/IoT,Networks and Communications,85.2
+F11,FPGA implementation of a FIR filter,VLSI; Signal Processing,Hardware Architecture and VLSI,82.8
+F12,Software-defined radio spectrum occupancy monitor,Communications,Signal Processing,51.5
+F13,Electric vehicle charging load management simulation,Power/Energy; Smart grid,Control and Power Systems,86.5
+F14,Wireless power transfer prototype for small devices,Power electronics,Control and Power Systems,29.8
+F15,Electricity theft and anomaly detection from smart-meter data,Power/Energy; AI/ML,Signal Processing,30.5
+F16,Gesture-controlled robotic arm using an IMU,Control/Robotics; Embedded/IoT,Robotics,75.2
+F17,Greenhouse automation with sensors and control,Agriculture; Embedded/IoT; Control/Robotics,Control and Power Systems,34.8
+F18,TinyML sound or vibration classification on a microcontroller,AI/ML; Embedded/IoT,Networks and Communications,38.4
+F19,Power quality disturbance classification using DSP and ML,Power/Energy; Signal Processing; AI/ML,Signal Processing,33.4
+F20,Automatic modulation classification with deep learning,Communications; AI/ML,Signal Processing,40.1
+F21,Smart street-light control with ambient sensing and fault reporting,Embedded/IoT; Power/Energy,Control and Power Systems,42.5
+F22,Quadcopter attitude control simulation: PID vs LQR,Control/Robotics,Control and Power Systems,77.9
+F23,Solar PV power generation forecasting with weather data,Renewable energy; AI/ML,Control and Power Systems,54.5
+F24,IoT network intrusion detection for smart devices,Cybersecurity; Embedded/IoT; AI/ML,Cybersecurity,60.3
+F25,Human activity recognition from wearable IMU data,AI/ML; Embedded/IoT,Signal Processing,24.3
+F26,Edge-AI crop disease detection on mobile images,Agriculture; Computer Vision; AI/ML,Computer Vision,44.2
+F27,Sign-language alphabet recognition with computer vision,Computer Vision; Accessibility,Computer Vision,60.7
+F28,Smart parking occupancy detection with camera and IoT,Computer Vision; Embedded/IoT,Computer Vision,33.6
+F29,Indoor navigation aid for visually impaired users,Accessibility; Embedded/IoT,Signal Processing,23.5
+F30,Traffic sign recognition for driver assistance,Computer Vision; AI/ML,Computer Vision,45.1
+F31,Explainable Urdu-English phishing message detector,Cybersecurity; NLP,Natural Language Processing,54.5
+F32,Network intrusion detection dashboard with explainable ML,Cybersecurity; AI/ML,Cybersecurity,74.4
+F33,Research-paper semantic navigator,NLP; Information retrieval,Natural Language Processing,71.2
+F34,Student attendance prediction and early alerts,Education; AI/ML,Cybersecurity,26.3
+F35,Explainable student academic-risk prediction (public-data experiment),Education; AI/ML,Cybersecurity,32.1
+F36,Urdu news headline classification,NLP,Natural Language Processing,82.1
+F37,Resume-to-job-description skill matcher using embeddings,NLP; Information retrieval,Natural Language Processing,57.5
+F38,University FAQ chatbot using retrieval-augmented generation,NLP; Software,Natural Language Processing,88.6
+F39,Urdu keyword spotting for voice-controlled devices,Speech; TinyML; Embedded/IoT,Natural Language Processing,20.5
+F40,Malware classification from static PE features,Cybersecurity; AI/ML,Cybersecurity,69.7
+F41,4x4 Microstrip Patch Antenna based MIMO Antenna for Dual-Band 5G Applications,Communications; Embedded/IoT,Signal Processing,68.5
+F42,Smart Data Acquisition System (SDAS) for Vehicle Monitoring and Black Box Logging,Embedded/IoT; Control/Robotics,Robotics,21.7
+F43,IR Sensor Array-Based Smart Firing Target System with Real-Time Coordinate Plotter,Embedded/IoT; Control/Robotics,Hardware Architecture and VLSI,26.9
+F44,Optical Sky Scanner for Real-Time Drone and Aerial Object Detection,Computer Vision; AI/ML; Control/Robotics,Computer Vision,34.5
+F45,Portable 2D CNC Laser Engraving and Sketching Machine,Control/Robotics; Embedded/IoT,Hardware Architecture and VLSI,26.2
+F46,IoT-Based Automated Micro-Controlled Smart Bird Shed,Embedded/IoT; Control/Robotics,Networks and Communications,28.2
+F47,Age and Disguise Invariant Face Recognition (AIFR & DIFR) Using Deep Transfer Learning,Computer Vision; AI/ML; Cybersecurity,Computer Vision,43.8
+F48,LISAAN: Real-Time Bidirectional Pakistan Sign Language (PSL) Translation Android App,Computer Vision; AI/ML; Accessibility,Computer Vision,41.8
+F49,Eye-Controlled Automatic Wheelchair (ECAW) Using Retina Gaze Tracking,Biomedical; Computer Vision; Control/Robotics,Computer Vision,32.0
+F50,Hybrid Vision and RF-Tagging Drone Detector for Perimeter Security,Computer Vision; Communications; AI/ML,Computer Vision,27.3
+F51,Automation of Hearing Impairment Test Based on Automatic Speech Recognition (AHIT),Biomedical; Signal Processing; AI/ML,Signal Processing,28.9
+F52,AI-Powered Banking Chatbot Based on RASA Conversational Framework,NLP; AI/ML; Software,Natural Language Processing,50.0
+F53,Hardware Authentication and Encryption Module (HEAM) for Real-Time IoT Security,Cybersecurity; Embedded/IoT; Communications,Cybersecurity,58.4
+F54,"Firewall, IPS/IDS & Customized Security Information and Event Management (FIISIEM)",Cybersecurity; Networks and Communications,Cybersecurity,91.7
+F55,Real-Time Internet of Things Security Gateway and Vulnerability Analyzer (RIoTS),Cybersecurity; Embedded/IoT; Networks and Communications,Cybersecurity,60.7
+F56,HUNTDROID: Real-Time Android Network Traffic PII Leak Detection Application,Cybersecurity; Software; Networks and Communications,Cybersecurity,58.8
+F57,Portable Pseudo-Doppler Radio Direction Finder (Di-Fi) for Unauthorized Transmitter Localization,Communications; Signal Processing; Embedded/IoT,Signal Processing,85.9
+F58,Electronically Scanned Short-Range S-Band Phased Array Radar Front-End,Communications; RF/Microwave Engineering,Signal Processing,85.6
+F59,Analysis of Breast Phantom Imaging Using Microwave Patch Array Sensor Antenna,Biomedical; Communications; Signal Processing,Signal Processing,81.6
+F60,Microwave Radar Based Imaging for Early Detection of Breast Cancer Tumor,Biomedical; Communications; Signal Processing,Signal Processing,77.5
+F61,Design of UWB Circular Antenna Array System for Microwave Imaging Radar,Biomedical; Communications; RF/Microwave Engineering,Signal Processing,78.8
+F62,Microwave Imaging of Breast Tumor Cancer Detection Using UWB Antenna and GPR Algorithm,Biomedical; Communications; Signal Processing,Signal Processing,80.0
+F63,5G Microwave Bandpass Filter Using Coupled Transmission Lines,Communications; RF/Microwave Engineering,Signal Processing,59.6
+F64,Offensive Language Detection Using Machine Learning in Pashto Audio (OLDUM),Speech; NLP; AI/ML,Natural Language Processing,35.7
+F65,COV'ATCH: Autonomous Smart Virus-Control Surveillance and Sanitization Robot,Control/Robotics; Computer Vision; Embedded/IoT,Robotics,43.5
+F66,Development of Low-Cost Laser-Based Shooting Simulator (LCSS),Embedded/IoT; Control/Robotics,Networks and Communications,21.6
+F67,An Automated Calls Retrieval System (ACRS) for Speaker Identification,Speech; Signal Processing; AI/ML,Cybersecurity,41.2
+F68,Ticketspot: Web-Based Event Ticketing and QR Code Verification System,Software; Web Development,Cybersecurity,46.3
+F69,Real-Time Virtual Mirror for 3D Human Digitization and Garment Try-On,Computer Vision; AI/ML; Software,Computer Vision,57.9
+F70,Cost-Effective and Flexible Chipless RFID Tag (CEFRCT) for IoT Applications,Communications; RF/Microwave Engineering; Embedded/IoT,Signal Processing,47.8
+F71,FPGA-Based Artificial Intelligence (AI) CNN Accelerator on 32-Bit RISC-V SoC,VLSI; Hardware Architecture and VLSI; AI/ML,Hardware Architecture and VLSI,98.6
+F72,Hand Gesture Recognition System Using Spartan-3E FPGA and CNN,Computer Vision; Hardware Architecture and VLSI; AI/ML,Hardware Architecture and VLSI,51.5
+F73,Dual-Band 5G Microwave Bandpass Filter Using Stub-Loaded Multiple Mode Resonator (SL-MMR),Communications; RF/Microwave Engineering,Signal Processing,71.8
+F74,Chest X-Ray Image Classification Using YOLOv5x-cls and Django Web Portal (MASHM ChestX),Biomedical; Computer Vision; AI/ML,Computer Vision,48.0
+F75,Aircraft Detection and Classification Using Satellite Imagery (ADCSI),Computer Vision; AI/ML; Aerospace/Remote Sensing,Computer Vision,72.9
+F76,Deep Fake Lab: Frame-by-Frame Cryptographic Hashing and Video Steganography Authentication Portal,Cybersecurity; Computer Vision; Software,Cybersecurity,79.1
+F77,Design and Development of GaN Power Amplifier for X-Band Satellite and Radar Applications,Communications; RF/Microwave Engineering,Signal Processing,43.5
+F78,Bolte Haath: Smart Speaking Glove with GSM Messaging and Gesture-Controlled Home Automation,Embedded/IoT; Accessibility; Control/Robotics,Networks and Communications,38.2
+F79,Half Duplex Radio Net Emulator for Military Voice Procedure Training,Communications; Software; Embedded/IoT,Networks and Communications,36.9
+F80,"Speaker Segmentation and Transcription System (SST) Using Speaker Embeddings, Clustering, and Whisper",Speech; NLP; AI/ML,Natural Language Processing,42.6
+F81,Realization of Chipless RFID Tag for Effective Band Utilization,Communications; RF/Microwave Engineering; Embedded/IoT,Signal Processing,48.6
+F82,Data Acquisition and Crime Anomaly Detection with Real-Time Weapon/Fire Detection and Arduino Alarm,Computer Vision; AI/ML; Embedded/IoT; Cybersecurity,Computer Vision,32.6
+F83,Design and Development of Active Integrated Antenna with Low-Noise Amplifier for 2.4 GHz S-Band Wireless Communications,Communications; RF/Microwave Engineering,Signal Processing,80.9
+F84,SDR-Based GSM IMSI Catcher and 3G/4G Downgrade Jammer for Electronic Warfare,Cybersecurity; Communications; Embedded/IoT,Networks and Communications,47.1
+F85,PAKCyPtl: Indigenous AI-Based Social Media Harvesting and OSINT Analytics Platform,AI/ML; NLP; Cybersecurity; Software,Natural Language Processing,31.3
+F86,Hardware Backdoor Analysis Toolkit (H-BAT) for Automated IoT Firmware Vulnerability Assessment,Cybersecurity; Embedded/IoT; Software,Cybersecurity,91.2
+F87,"Threat Attribution System Using Windows Sysmon Event Logs, Registry Artifacts, and BERT",Cybersecurity; AI/ML; NLP,Cybersecurity,73.9
+F88,IoT-Based Intelligent Fire Rooster: YOLOv5 Computer Vision Fire Detection with Buzzer and Twilio SMS Alerting,Embedded/IoT; Computer Vision; AI/ML,Cybersecurity,27.7
+F89,"Detection of Fake Profiles on Multiple Platforms (DFPMP) Using OSINT, Face Recognition, Clustering, and Hate Speech Analysis",AI/ML; NLP; Computer Vision; Cybersecurity; Software,Cybersecurity,46.1
+F90,Neurasense: EMG-Based Wheelchair Movement Control System,Biomedical; Embedded/IoT; Control/Robotics; Signal Processing,Signal Processing,35.3
+F91,Media Forensics: Fake/Forged/Tempered Multimedia Content Detection (MediFor),Computer Vision; AI/ML; Cybersecurity; Software,Computer Vision,65.6
+F92,Autonomous Intelligence-Based Security & Surveillance System (AISS),Computer Vision; AI/ML; Software,Cybersecurity,35.2
+F93,AI-Based Health Monitoring System of Industrial Machines,AI/ML; Signal Processing; Embedded/IoT,Signal Processing,25.2
+F94,Radio Audio Gateway (RAG) for Cross-OEM Tactical Radio Interoperability,Communications; Hardware; Embedded/IoT,Hardware Architecture and VLSI,28.0
+F95,AI-Based Digital WSI Scanner for Cancer Detection (CancerScopeX),Biomedical; Computer Vision; AI/ML; Software,Computer Vision,72.7
+F96,LoRa IoT Asset Tracking System (LoRaTrackers),Communications; Embedded/IoT; Hardware,Networks and Communications,59.8
+F97,Disease Detection in Wheat Crop (DDWC / Agrona) Using Transfer Learning and Mobile App,Computer Vision; AI/ML; Embedded/IoT; Software,Cybersecurity,29.7
+F98,Advance Food Grading System (AFG): Portable NIR Spectrometer for Fruit Classification and Milk Adulteration Grading,Embedded/IoT; AI/ML; Signal Processing; Hardware,Signal Processing,27.5
+F99,SUNERGY and BHMS: Battery Health Monitoring System for Lithium-Ion Batteries,Embedded/IoT; AI/ML; Power & Energy,Control and Power Systems,49.5
+F100,Real Time Object Measurement without Surveyor,Computer Vision; Software,Computer Vision,36.2
+F101,Vision Based Intelligent Vehicle Control,Computer Vision; Control/Robotics; Embedded/IoT,Robotics,40.8
+F102,WAITRON: Autonomous SLAM-Based Restaurant Waiter Robot,Control/Robotics; Embedded/IoT,Robotics,72.0
+F103,Air Pollution Monitoring System: Multi-Gas Indoor Hazard Detection and Automated Wi-Fi Control,Embedded/IoT; Hardware,Networks and Communications,34.7
+F104,Brain-Bolt: EEG-Based Mind Aid for Psychiatric Disorder Detection and DSM-5 Self-Assessment,Biomedical; AI/ML; Signal Processing; Software,Signal Processing,53.3
+F105,Augmented Reality Head Mounted Display (AR-HMD) for Infantry Soldiers,Embedded/IoT; Computer Vision; Hardware,Computer Vision,20.2
+F106,Deep Learning Based Speech Enhancement Using SepFormer Transformer,Speech; Signal Processing; AI/ML,Signal Processing,41.7
+F107,Design an Application Compatible with HF Radios for Messaging and Data Sharing,Communications; Embedded/IoT; Software,Hardware Architecture and VLSI,25.9
+F108,Novel Design for Mobile Phone Jammer,Communications; Hardware; Embedded/IoT; Signal Processing,Signal Processing,51.4
+F109,Hardware Based True Random Number Generator (TRNG) with RBG3 and DRBG-AES256,Cybersecurity; Hardware; Embedded/IoT,Cybersecurity,45.1
+F110,Obstacle Detection Using 24 GHz mmWave Radar Module For Collision Avoidance In Autonomous Vehicle Applications,Signal Processing; Embedded/IoT; Control/Robotics,Signal Processing,46.8
+F111,Low-Cost Development Full Duplex Communication System using ADALM-PLUTO SDRs,Communications; Signal Processing; Software,Signal Processing,71.4
+F112,Automatic Detection and Classification of RF Signals Using SDR and GNU Radio,Communications; Signal Processing; Software,Signal Processing,61.4
+F113,"IED Jammer for ISM Band (2.4 GHz RF Scanner, Spectrum Analyzer & Jammer)",Communications; Embedded/IoT; Hardware,Signal Processing,44.6
+F114,"Target Identification, Tracking & Engagement System",Computer Vision; AI/ML; Control/Robotics; Hardware,Computer Vision,57.6
+F115,Voice Scrambler: Real-Time Microcontroller-Based Voice Scrambling and Descrambling System,Signal Processing; Communications; Embedded/IoT,Hardware Architecture and VLSI,30.6
+F116,Smart Parking System Based on IoT (SPS),Embedded/IoT; Software,Networks and Communications,43.1
+F117,Real Time Draft Invoice Generation using Object Photograph,Computer Vision; AI/ML; Software,Computer Vision,29.4
+F118,"Deep Fake Lab: Multi-Modal Media Integrity Verification via Hashing, Metadata & Watermarking",Cybersecurity; Signal Processing; Software,Cybersecurity,67.6
+F119,On Demand Image Rescaling (ODIR): RESTful Image Transformation API Service,Computer Vision; Software,Cybersecurity,31.8
+F120,Food Grading Device for Sugarcane Juice Analysis Using NIR Spectroscopy and Machine Learning,Embedded/IoT; AI/ML; Signal Processing; Hardware,Signal Processing,37.3
+F121,FPGA Based Polyphase Channelizer (DDC/DUC & GDFT Filter Bank on Xilinx Spartan-3E),Signal Processing; Hardware; Communications,Hardware Architecture and VLSI,90.4
+F122,ML Based Smart Garbage Sorting and Monitoring System,Computer Vision; AI/ML; Embedded/IoT; Control/Robotics,Networks and Communications,20.6
+F123,Smart Solar AgroTech: Low Cost Zigbee/nRF24L01 Mesh Network for Precision Agriculture,Embedded/IoT; Communications; Hardware; Power & Energy,Networks and Communications,66.2
+F124,A Transparent MIMO Antenna For Modern 5G/IOT Communication Devices,Communications; Hardware,Signal Processing,61.4
+F125,Real Time Abnormal Activity Detection using Machine Learning Algorithms for CCTV Surveillance System,Computer Vision; AI/ML; Embedded/IoT,Computer Vision,32.3
+F126,Design of Home-hub IC & its implementation on FPGA,VLSI; Hardware Architecture and VLSI; Embedded/IoT; Communications,Hardware Architecture and VLSI,58.7
+F127,Serverless Encrypted Messaging Service (SiberComm),Cybersecurity; Communications; Networks and Communications; Software,Cybersecurity,52.3
+F128,Machine Learning (ML) Accelerator on Cora Z7 Low-Cost FPGA,Hardware Architecture and VLSI; Computer Vision; AI/ML; Signal Processing,Hardware Architecture and VLSI,94.2
+F129,Deep Learning Based Smart Security and Surveillance System,Embedded/IoT; Computer Vision; AI/ML; Communications,Networks and Communications,50.0
+F130,Smart Signature Verification Using Machine Learning (EVOLVE),Computer Vision; AI/ML; Software,Cybersecurity,38.0
+F131,Overlapped Speech Separation System (OSSS),Signal Processing; AI/ML; Speech; Software,Natural Language Processing,36.3
+F132,CartRover-The Smart Cart,Embedded/IoT; Control/Robotics; Software,Networks and Communications,31.2
+F133,Mobile Network Monitoring Application,Communications; Networks and Communications; Software,Networks and Communications,78.5
+F134,Digital Wireless Communication Hardware Co-Simulation (DWCHCS),Communications; Signal Processing; Software,Signal Processing,71.2
+F135,Intelligent Drone Surveillance System with Real Time Object Tracking (IDSS),Computer Vision; AI/ML; Control/Robotics,Computer Vision,42.6
+F136,AI-Based Fault Diagnosis of Car Engines Using Multi-Sensor Data Fusion,AI/ML; Signal Processing; Embedded/IoT; Software,Hardware Architecture and VLSI,21.4
+F137,Full Duplex Communication System on ADALM PLUTO,Communications; Signal Processing; Software,Signal Processing,79.7
+F138,Speech Recognition System Using Wav2vec Model (Punjabi Language),Speech; AI/ML; NLP; Software,Natural Language Processing,91.0
+F139,8x8 MIMO Antenna Development for 5G Base Stations,Communications; RF/Microwave Engineering; Hardware,Signal Processing,95.1
+F140,Automatic Antenna Alignment System (AAAS),Communications; Embedded/IoT; Control/Robotics; Hardware,Signal Processing,38.0
+F141,Smart Automatic Antenna Alignment (SAAA),Communications; Embedded/IoT; Control/Robotics; Hardware,Signal Processing,45.1
+F142,Mobile Network Parameters- Monitoring App & Cloud Based Analysis,Communications; Networks and Communications; Software,Networks and Communications,60.4
+F143,AI Powered Modulation Classification System,Communications; AI/ML; Signal Processing; Software,Signal Processing,62.6
+F144,Teleoperated Robotic Arm Movement using EMG Signals,Biomedical; Control/Robotics; Embedded/IoT; Hardware,Robotics,39.7
+F145,Intelligent Industrial Grade Fire Suppression System,Computer Vision; AI/ML; Embedded/IoT; Control/Robotics,Computer Vision,29.7
+F146,Adaptive Power Factor Correction for Variable Loads (APFC),Power & Energy; Embedded/IoT; Control/Robotics; Hardware,Control and Power Systems,39.4
+F147,Switched Beam Microstrip Array Antenna for 5G Applications,Communications; RF/Microwave Engineering; Hardware,Signal Processing,62.1
+F148,Implementation of SVM on FPGA for Neural Seizure Detection on Low Cost FPGA,Biomedical; Hardware Architecture and VLSI; AI/ML; Signal Processing,Hardware Architecture and VLSI,86.6
+F149,Smart Solar Photovoltaic Panel Cleaning System,Power & Energy; Computer Vision; AI/ML; Embedded/IoT; Control/Robotics,Hardware Architecture and VLSI,22.6
+F150,BCI Enhanced Stress Management System from Custom Sensor Design to Real-Time Interventions,Biomedical; AI/ML; Signal Processing; Embedded/IoT,Signal Processing,44.8
+F151,Smart Grow Intelligent Solution for Sustainable and Disease Aware Farming,Embedded/IoT; Computer Vision; AI/ML; Control/Robotics,Networks and Communications,22.6
+F152,AI Driven Vertical Farming System using Smart Sensor Technology,Embedded/IoT; Computer Vision; AI/ML; Control/Robotics,Computer Vision,20.9
+F153,Lane Detection and Warning System,Computer Vision; Signal Processing; Software,Computer Vision,39.7
+F154,Anti-Jaming Technique for Beyond 5G network Using Deep Reinforcement Learning (DRL),Communications; Networks and Communications; AI/ML; Software,Networks and Communications,75.8
+F155,Poor Man’s Dental Diagnostics,Biomedical; Computer Vision; AI/ML; Software; Hardware,Computer Vision,44.0
+F156,Enemy Construction Monitoring System,Computer Vision; AI/ML; Software,Computer Vision,50.5
+F157,GlacioSatcom,Communications; Networks and Communications; Signal Processing; Software,Signal Processing,48.7
+F158,Decoupling of Closely Spaced Patch Antennas Using a Simple Microstrip Line for 5G Communication Applications,Communications; RF/Microwave Engineering; Hardware,Signal Processing,75.2
+F159,Advanced Network Monitoring and Intrusion Detection System (IDS),Cybersecurity; Networks and Communications; AI/ML; Embedded/IoT,Networks and Communications,52.4
+F160,Grounding Grid Fault Detection System,Power Systems; Embedded/IoT; Control/Robotics,Control and Power Systems,68.8
+F161,Baggage Screening using mm Wave Radar for Unwanted Weapon Detection,RF/Microwave Engineering; Signal Processing; AI/ML; Computer Vision,Signal Processing,60.6
+F162,Transformation of Conventional Motorbike to Electric Bike (EV),Power Systems; Control/Robotics; Embedded/IoT,Control and Power Systems,79.4
+F163,Solar Panel Taxation System Using UAV And Computer Vision,Computer Vision; AI/ML; Software; Embedded/IoT,Computer Vision,41.4
+F164,Direction-Finding System Mounted on a Drone for Localization of Unknown Radio Source,Communications; Signal Processing; Embedded/IoT,Signal Processing,84.0
+F165,Multi-Functional Thermocycler for Dental Material Testing,Biomedical; Control/Robotics; Embedded/IoT,Robotics,37.5
+F166,mm Wave Radar for Head Count at Building Entrance and Concealed Threat Detection,Networks and Communications; Signal Processing; AI/ML; Cybersecurity,Signal Processing,48.7
+F167,FPGA Based Energy Efficient RISC-V Processor for Wearable AI Applications,VLSI; Hardware Architecture and VLSI; AI/ML; Biomedical,Hardware Architecture and VLSI,97.7
+F168,Development of Crowdsourcing Mobile Application for Measurement of QoS & QoE,Networks and Communications; Software; AI/ML,Networks and Communications,73.2
+F169,ML Based Framework for Classification of Source Coding Techniques in a Digital Communication System,Communications; AI/ML; Signal Processing,Signal Processing,74.8
+F170,Self-Healing Wireless Network Design and Implementation (SHWN),Networks and Communications; Embedded/IoT; AI/ML; Software,Networks and Communications,85.7
+F171,Swarm Humanoid Robots for Cooperative Task Execution (SHRFCTE),Control/Robotics; Computer Vision; AI/ML; Software,Robotics,74.5
+F172,Enhancing Automatic Speech Recognition for Pashto Language using SOTA Model (Whisper Wav2Vec),Speech; NLP; AI/ML; Software,Natural Language Processing,93.5
+F173,Acoustic-Based Drone Detection System For Airspace Surveillance,Signal Processing; AI/ML; Embedded/IoT; Software,Signal Processing,53.0
+F174,MMWave Radar Technology Based Small Object Detection and Tracking System,Signal Processing; AI/ML; Embedded/IoT; Control/Robotics,Signal Processing,43.3
+F175,Ultrasonic Sensing FMCW Platform for Gesture Recognition,Signal Processing; Embedded/IoT; AI/ML; Control/Robotics,Signal Processing,58.4
+F176,Deepfake Audio Detection Using Machine Learning,Speech; AI/ML; Cybersecurity; Software,Cybersecurity,63.8
+F177,Drive Alert Real-time drowsiness detection and alerting system for vehicle driving and IOT integration,Computer Vision; Embedded/IoT; AI/ML; Software,Computer Vision,22.9
+F178,Wide Band Array Antenna for Early Stage Detection of Lung Cancer Tumor Using Microwave Imaging Technique,Biomedical; RF/Microwave Engineering; Signal Processing,Signal Processing,77.5
+F179,Wearable Assistive System for Dementia Patients (WASD),Biomedical; Embedded/IoT; AI/ML; Computer Vision,Networks and Communications,29.7
+F180,Secure Corporate Communication using Image and Audio Steganography,Cybersecurity; VLSI; Hardware Architecture and VLSI; Signal Processing,Hardware Architecture and VLSI,64.5
+F181,Optimization of Design Parameters for Precision Angle Measurement in a Carousel Interferometer using Genetic Algorithm,Signal Processing; AI/ML; Communications,Signal Processing,47.3
+F182,AI Based Health Monitoring System (AI-HMS),Biomedical; Embedded/IoT; AI/ML; Software,Hardware Architecture and VLSI,26.0
+F183,Wireless Power Transfer for LED TV and LAPTOP (WPT),Power Systems; RF/Microwave Engineering; Control/Robotics,Hardware Architecture and VLSI,29.7
+F184,Drone- Based IED Detection System (DBIDS),Control/Robotics; Embedded/IoT; Communications,Networks and Communications,30.6
+F185,Autonomous AI-Driven Edge Detection System for Unauthorized Outdoor Surveillance in Border Security Environments Sentinel Eye,Computer Vision; AI/ML; Embedded/IoT; Cybersecurity,Cybersecurity,28.1
+F186,A Compact Leaky Wave Microstrip Antenna Design for Sub 6 GHz 5G Communication,Communications; RF/Microwave Engineering,Signal Processing,72.9
+F187,An AI-Powered FPGA Solution for Network Intrusion,Cybersecurity; VLSI; Hardware Architecture and VLSI; AI/ML,Cybersecurity,40.1
+F188,Direct Messaging eXchange (DMX),Cybersecurity; Networks and Communications; Software,Cybersecurity,73.4
+F189,Windows Malware Analyzer using Dockers (Malware Insight),Cybersecurity; Software,Cybersecurity,75.1
+F190,Android Data Recovery Tool,Cybersecurity; Software,Cybersecurity,76.5
+F191,QR Shield,Cybersecurity; Software,Cybersecurity,91.0
+F192,Cyber Threat Intelligence (CTI) using Dark Web,Cybersecurity; Software,Cybersecurity,55.3
+F193,BreachBuster AI Pentesting Assistant,Cybersecurity; AI/ML; Software,Cybersecurity,76.7
+F194,Advance Password Manager (APM),Cybersecurity; Software,Cybersecurity,87.0
+F195,Digital Barricade for Military Cloud (DBMC),Cybersecurity; AI/ML; Software,Cybersecurity,71.8
+F196,DDOS Mitigation Using SDNs,Cybersecurity; Networks and Communications; AI/ML,Networks and Communications,42.7
+F197,Secured Surveillance (SS),Cybersecurity; Computer Vision; AI/ML; Software,Cybersecurity,78.6
+F198,Cyber Attack Detection in IOT Environment,Cybersecurity; Embedded/IoT; AI/ML; Software,Cybersecurity,85.3
+F199,Cyber Sentinel,Cybersecurity; Software,Cybersecurity,88.9
+F200,AI Driven Cyber Threat Intelligence (AI Driven CTI),Cybersecurity; AI/ML; Networks and Communications; Software,Cybersecurity,92.9
+F201,WINRAT,Cybersecurity; Software,Cybersecurity,90.2
+F202,Cyber Range Automation Infrastructure as Code,Cybersecurity; Networks and Communications; Software,Cybersecurity,55.6
+F203,Automated Network Compliance Assessment Software (NetComply),Cybersecurity; Networks and Communications; Software,Cybersecurity,50.1
+F204,Cloud Security Auditing Tool for Advanced Infrastructure Protection (MCAT),Cybersecurity; Software,Cybersecurity,70.9
+F205,Automated Reconnaissance (OSINT),Cybersecurity; Software,Cybersecurity,76.0
+F206,Federated Learning Data Loss Prevention FedShield,Cybersecurity; AI/ML; Computer Vision; Software,Cybersecurity,76.0
+F207,FortiCrypt: Secure File Sync & Vault System,Cybersecurity; Software,Cybersecurity,92.6
+F208,AEGIS: Customized RF Classification for Tactical Security,Cybersecurity; Communications; AI/ML; Embedded/IoT,Cybersecurity,45.1
+F209,CyberMesh: Multi-Cloud Security Analysis Platform,Cybersecurity; Networks and Communications; Software,Cybersecurity,74.4
+F210,APEX: API Pentesting and Evaluation with Real-Time Examination,Cybersecurity; AI/ML; Software,Cybersecurity,82.7
+F211,DEEPCHECK: AI System for Deepfake Detection,Cybersecurity; Computer Vision; AI/ML; Software,Computer Vision,56.7
+F212,NetCrypt: Post-Quantum Aware Cryptographic Vulnerability Scanner for Networked Systems,Cybersecurity; Networks and Communications; Software,Cybersecurity,97.3
+F213,Deployment of Scalable Honeypot Infrastructure for Threat Detection and Intelligence,Cybersecurity; Networks and Communications; AI/ML; Software,Cybersecurity,81.0
+F214,CYMASTER: An Interactive Cybersecurity Learning Game,Cybersecurity; Software,Cybersecurity,64.5
+F215,AI-Powered Anomaly Detection for Web Applications (Detectra),Cybersecurity; NLP; AI/ML; Software,Cybersecurity,77.7
+F216,AI-Driven Bot Detector for X,Cybersecurity; AI/ML; Software,Cybersecurity,60.9
+F217,I-VECTOR (Intelligent Virtual Environment for Cyberthreat Training and Operational Response),Cybersecurity; AI/ML; Software,Cybersecurity,71.3
+F218,Wi-Guard,Cybersecurity; Networks and Communications; AI/ML; Software,Cybersecurity,74.5
+F219,E-Logistics,Software; Networks and Communications; AI/ML,Cybersecurity,44.7
+F220,Department Training Automation System (DTAS),Software,Networks and Communications,25.1
+F221,Intelligent Radio Jockey (I.R.J),AI/ML; Software,Networks and Communications,30.6
+F222,ScaNet (Android Network Scanner),Cybersecurity; Networks and Communications; Software,Networks and Communications,46.0
+F223,Fake News Detection (DigiAuth),Cybersecurity; NLP; AI/ML; Software,Cybersecurity,47.7
+F224,Desktop Application for Android Forensics (Xtracto),Cybersecurity; Software,Cybersecurity,59.7
+F225,Microcurve Automation System,Embedded/IoT; Communications; Software,Networks and Communications,55.4
+F226,Nutritional Value Calculator,Computer Vision; AI/ML; Healthcare; Software,Cybersecurity,30.4
+F227,Road Accident Avoiding System (RAAS),Computer Vision; AI/ML; Embedded/IoT; Control/Robotics,Computer Vision,32.6
+F228,BackDev (Backend Development through Visual Programming),Software; Web Development,Networks and Communications,26.0
+F229,Machine Learning Based Web Application Firewall (SMA3 WAF),Cybersecurity; AI/ML; Networks and Communications; Software,Cybersecurity,87.6
+F230,Real Time Movement Tracking System Using Artificial Intelligence (RTMTSUAI),Computer Vision; AI/ML; Embedded/IoT; Software,Computer Vision,49.4
+F231,SEED (Security Event Enumeration & Detection),Cybersecurity; Networks and Communications; Software,Cybersecurity,70.0
+F232,PAMTAP (Pakistan Army Military Transport Automation Program),Software; Embedded/IoT,Networks and Communications,38.3
+F233,Anomaly Detection in Video Surveillance (ADVS),Computer Vision; AI/ML; Software,Computer Vision,83.7
+F234,Fake News Detection Leveraging Blockchain Technology (LEGITIFY – Counter The Misinformation),Cybersecurity; Software; Web Development,Cybersecurity,55.3
+F235,Vigilance Praepostor & Consciousness Analyzer,Computer Vision; AI/ML; Software,Computer Vision,36.7
+F236,Infectious Disease Modeling for Public Health Management (IDMP),AI/ML; Healthcare; Software,Cybersecurity,26.7
+F237,Satellite Image Change Detection (SICD),Computer Vision; AI/ML; Aerospace/Remote Sensing; Software,Computer Vision,66.3
+F238,Leveraging IoT and Blockchain Technology in Supply Chain Management (BCTSCM),Cybersecurity; Embedded/IoT; Software; Web Development,Cybersecurity,58.7
+F239,Smart Glasses,Embedded/IoT; Control/Robotics; Communications,Networks and Communications,33.3
+F240,SPES (Student Performance Evaluation System),Software; Web Development,Networks and Communications,30.2
+F241,Remotely Administrative Trojan for Mobile Phones (RAT),Cybersecurity; Software,Cybersecurity,65.6
+F242,SUNDAY,Software; Web Development,Networks and Communications,38.1
+F243,Essential Meet,Computer Vision; AI/ML; Software,Cybersecurity,45.4
+F244,Spontaneous Insect Pest Detection and Identification System (SIPDIS),Computer Vision; AI/ML; Software,Computer Vision,32.9
+F245,Skin Cancer Detection (SCAM-D),Computer Vision; AI/ML; Healthcare; Software,Computer Vision,37.9
+F246,"Speech, Age and Gender Recognition using Deep Neural Networks (Hey Root)",Speech; AI/ML; Software,Natural Language Processing,28.5
+F247,Stock Counter,Computer Vision; AI/ML; Software,Cybersecurity,38.0
+F248,Anomaly Detection in Video Surveillance,Computer Vision; AI/ML; Cybersecurity; Software,Computer Vision,64.1
+F249,Android Based Psychics Therapist,NLP; AI/ML; Healthcare; Software,Cybersecurity,29.0
+F250,Deep Learning Based Laser Fencing,Computer Vision; AI/ML; Embedded/IoT; Control/Robotics,Computer Vision,32.8
+F251,Detection and Remedy of Skin Diseases using Image Texture and Color Features App,Computer Vision; AI/ML; Healthcare; Software,Computer Vision,63.9
+F252,Remote Command Line Search (Web-Based Application),NLP; AI/ML; Software; Web Development,Natural Language Processing,29.3
+F253,Military Virtual Telepresence Robot,Control/Robotics; Embedded/IoT; Communications,Networks and Communications,42.9
+F254,Audio Phonic ( An Audiovisual Auto corrector),Speech; NLP; AI/ML; Software; Web Development,Natural Language Processing,76.3
+F255,Online Management Of Army Dog Center & Horse Stable,Software; Web Development,Networks and Communications,44.4
+F256,Web Based Application to Detect Tuberculosis using CXR,Computer Vision; AI/ML; Healthcare; Software; Web Development,Computer Vision,25.5
+F257,Sign Language Recognition Application for Deaf-Mute People,Computer Vision; AI/ML; NLP; Accessibility; Software,Computer Vision,51.2
+F258,Brain Tumor Detection and Localization using MRI Images,Computer Vision; AI/ML; Healthcare; Software; Web Development,Computer Vision,72.4
+F259,Flow2Code,Software,Hardware Architecture and VLSI,37.7
+F260,Sound of Silence (Automated Lip Reading),Computer Vision; AI/ML; Speech; Accessibility; Software; Web Development,Computer Vision,46.4
+F261,Diabetic Retinopathy Detection (Web Based Application),Computer Vision; AI/ML; Healthcare; Software; Web Development,Cybersecurity,30.5
+F262,Android Forensics Suite,Cybersecurity; Software; Web Development,Cybersecurity,65.2
+F263,Smart Counseling Bot,NLP; AI/ML; Computer Vision; Healthcare; Software,Natural Language Processing,40.3
+F264,Email Controls and Detection Engine,Cybersecurity; NLP; AI/ML; Software; Web Development,Cybersecurity,88.2
+F265,Data Preprocessing Platform for Machine Learning,NLP; AI/ML; Software; Web Development,Cybersecurity,26.7
+F266,Sound Sense (Smart Visual Alert System for Deaf ),IoT; Embedded Systems; AI/ML; Speech; Accessibility; Mobile App; Web Development,Networks and Communications,36.4
+F267,Smart Campus,Computer Vision; AI/ML; Healthcare; Software; Web Development,Cybersecurity,36.7
+F268,A Real Time Hand Gestures Controlled Smart Classroom Environment,Computer Vision; AI/ML; Software; Web Development,Computer Vision,29.3
+F269,A Toolkit For The Urdu Language Using NLP,NLP; AI/ML; Speech; Mobile App; Web Development,Natural Language Processing,71.5
+F270,First Responder’s Toolkit for Evidence Preservation (First Step),Cybersecurity; Computer Vision; AI/ML; Software; Web Development,Cybersecurity,61.2
+F271,Whimcarnator - Sketch to Real Image Transformer,Computer Vision; AI/ML; Software; Web Development,Computer Vision,78.3
+F272,Remote Administrative Software (RAS),Cybersecurity; Networking; Software,Cybersecurity,74.5
+F273,Smart Logistics System (SLS),IoT; Embedded Systems; Software; Web Development,Networks and Communications,54.7
+F274,SMS Based Environment Monitoring System (SEMS),Embedded/IoT; Communications; Software; Web Development,Networks and Communications,60.2
+F275,Speech to Speech Translation with Emotion Detection,AI/ML; NLP; Speech; Software; Web Development,Natural Language Processing,90.6
+F276,AI Based Intelligent Baggage Scanner (AIBS) System,Computer Vision; AI/ML; Cybersecurity; Software,Computer Vision,65.2
+F277,Digital OBE Support System (OBE),Software; AI/ML; NLP; Web Development,Cybersecurity,33.2
+F278,Skintify - A Skincare Product Recommendation Application,Computer Vision; AI/ML; Software,Cybersecurity,30.9
+F279,AI EmoCare Transforming Mental Well-Being with Empathy,AI/ML; NLP; Software; Web Development,Natural Language Processing,40.1
+F280,Blockchain Based FIR System (BBFS),Cybersecurity; Software; Web Development,Cybersecurity,80.1
+F281,Web Application for Intelligent Night Surveillance,Computer Vision; AI/ML; Embedded/IoT; Web Development,Computer Vision,57.6
+F282,The Cotton Guard AI Cotton Disease Detection Using Deep Learning Methods,Computer Vision; AI/ML; Software; Web Development,Computer Vision,46.1
+F283,Cyber Anomaly Detection using ML with Wazuh/ELK (CADM),Cybersecurity; AI/ML; Software,Cybersecurity,92.1
+F284,AI Gallery Genie where Images Meet Intelligence,Computer Vision; AI/ML; NLP; Software,Computer Vision,57.0
+F285,Smart Web App for Business Premises,Computer Vision; AI/ML; Software; Web Development,Cybersecurity,38.4
+F286,Write Right,Computer Vision; Software; Web Development,Computer Vision,29.7
+F287,AudioX-AI Based Automated Information Extraction from Audio,AI/ML; Speech; NLP; Software; Web Development,Cybersecurity,32.5
+F288,Cardio Vision,Biomedical; Computer Vision; AI/ML; Software; Web Development,Computer Vision,61.8
+F289,Writing Productivity,Software; Web Development; AI/ML; NLP,Natural Language Processing,25.4
+F290,Pulse+ Collaborative Project Management Dashboard,Software; Web Development; AI/ML; NLP,Networks and Communications,29.1
+F291,NLP Driven Generative AI for Personalized Data,AI/ML; NLP; Software; Web Development,Natural Language Processing,58.5
+F292,Smart Learn,AI/ML; NLP; Software; Web Development,Cybersecurity,24.6
+F293,AirVault,Cybersecurity; Software; Web Development; NLP,Cybersecurity,87.0
+F294,Earn in Dollars (EID),Software; Web Development,Cybersecurity,46.2
+F295,ArtiFatto Empowering Visual Artists through NFTs,Cybersecurity; Software; Web Development,Cybersecurity,64.1
+F296,DataDialogue (DD),AI/ML; NLP; Software; Web Development,Natural Language Processing,45.5
+F297,VANGO - Alert Based Transportation,Computer Vision; AI/ML; Embedded/IoT; Software,Cybersecurity,30.3
+F298,ShellSage: AI-Powered Linux System Administration Assistant,AI/ML; NLP; Cybersecurity; Software,Cybersecurity,53.8
+F299,ChatWithData: Natural Language Interaction with SQL and NoSQL Databases,AI/ML; NLP; Software; Web Development,Natural Language Processing,60.6
+F300,BiLinGo: AI-Powered Accent Training Application,Speech; NLP; AI/ML; Software; Accessibility,Natural Language Processing,45.0
+F301,Dentosis: Predictive Diagnosis and Treatment of Dental Diseases from OPG X-Rays,Biomedical; Computer Vision; AI/ML; Software; Web Development,Computer Vision,26.9
+F302,Advance Intoxication Analyzing Tool (TOXI CHECK): IoT Gas Sensor and XGBoost Drug Detection System,Embedded/IoT; AI/ML; Software,Signal Processing,26.3
+F303,"Intelligent Vision: Voice-Automated Android Assistive App for Object Detection, Distance Estimation, and Exit Identification",Computer Vision; AI/ML; Accessibility; Software,Computer Vision,38.6
+F304,"AI Interview Coach (JobCrack AI): AI-Powered Mock Interview Coach, Live Copilot, and ATS Resume Builder",AI/ML; NLP; Computer Vision; Software; Web Development,Natural Language Processing,30.9
+F305,Gamified Data Labelling: Collaborative Grid-Based Image Annotation and Peer Verification Mobile Platform,AI/ML; Software; Web Development,Cybersecurity,30.7
+F306,PROGEN: AI-Driven Multimodal Social Media Reel and Content Generation Platform,AI/ML; NLP; Speech; Software; Web Development,Computer Vision,29.4
+F307,Analytica AI (LLM Powered Data Analytics System),AI/ML; NLP; Software; Web Development,Natural Language Processing,59.3
+F308,Aphonia Speech Assistant,Computer Vision; AI/ML; Speech; Accessibility; Software,Computer Vision,37.5
+F309,Explainable AI-Powered Retinal Disease Detection (EAIPRDD),Biomedical; Computer Vision; AI/ML; NLP; Software; Web Development,Computer Vision,35.4
+F310,TryOnCart (AI-Powered E-Commerce Platform),Computer Vision; AI/ML; Software; Web Development,Computer Vision,57.8
+F311,RepuTrack: A Social Media Reputation Analyser,NLP; AI/ML; Software; Web Development,Natural Language Processing,28.0
+F312,Scholastic Sandbox (Unity Based Virtual World),Software; AI/ML,Networks and Communications,42.3
+F313,Smart Fuel Pulse Navigation System (SFPN System),Embedded/IoT; Software; Web Development,Hardware Architecture and VLSI,26.8
+F314,How Am I Driving? (HAID),Computer Vision; AI/ML; Embedded/IoT; Software,Computer Vision,29.3
+F315,E-Vote: Biometrics Based Secure Online Voting System,Cybersecurity; Software; Web Development,Cybersecurity,87.7
+F316,Web-Based Online Auction Platform,AI/ML; NLP; Software; Web Development,Cybersecurity,37.1
+F317,Vakil.pk: AI-Powered Legal Assistant,AI/ML; NLP; Software; Web Development,Natural Language Processing,52.3
+F318,Pneumonia Detection Using Deep Learning Approach,Biomedical; Computer Vision; AI/ML; Software; Web Development,Computer Vision,29.0
+F319,Here We Go (HWG): Corporate Wellness and Step-Tracking Mobile Application,Embedded/IoT; Software,Cybersecurity,41.6
+F320,Smart Ride: Accident Detection and Reporting System (SADRS),Embedded/IoT; Software; Web Development,Cybersecurity,33.6
+F321,AI Powered Cardiovascular Risk Prediction using Web Based Application,Biomedical; Computer Vision; AI/ML; Software; Web Development,Signal Processing,26.8
+F322,AI Enhanced Health Monitoring System (AHMS),Biomedical; Embedded/IoT; AI/ML; NLP; Software; Web Development,Networks and Communications,30.0
+F323,Human-Aware Gait-Driven Re-Identification,Computer Vision; AI/ML; Cybersecurity; Software,Computer Vision,55.3
+F324,Advanced Home Automation System with BCI & Raspberry Pi,Biomedical; Embedded/IoT; AI/ML; Signal Processing; Control/Robotics,Signal Processing,48.3
+F325,PostGradSubmit: Web-Based Postgraduate Academic Form Submission and Approval Platform,Software; Web Development,Cybersecurity,35.3
+F326,Human Activity Recognition (HAR),Computer Vision; AI/ML; Software; Web Development,Computer Vision,50.3
+F327,P&R Inventory Management System (PIMS 2.0),Software; Web Development,Cybersecurity,35.4
+F328,Network Signals Equipment Training Simulator (NSTS),Communications; Software; Modeling/Simulation,Networks and Communications,21.2
+F329,MindScribe: AI-Driven Therapy Documentation and Patient Wellness Platform,Biomedical; AI/ML; NLP; Speech/Audio Processing; Software; Web Development,Natural Language Processing,65.3
+F330,WBRAINS: Web Bot Recognition and Instant Notification System,Cybersecurity; AI/ML; Software; Web Development,Cybersecurity,70.7
+F331,AutiConnects: AI-Powered Social Skills Coach for Children with ASD,Biomedical; AI/ML; NLP; Computer Vision; Speech/Audio Processing; Software; Web Development,Natural Language Processing,45.9
+F332,Online Exam Surveillance System (OESS),Computer Vision; AI/ML; Cybersecurity; Speech/Audio Processing; Software; Web Development,Computer Vision,36.9
+F333,QuakeVision: AI-Based Earthquake Risk Assessment and Decision Support System,AI/ML; Computer Vision; NLP; Software; Web Development; Modeling/Simulation,Cybersecurity,25.4
+F334,Virtual OpenHouse: 3D Web-Based Exhibition and RAG Assistant Platform,Software; Web Development; AI/ML; NLP,Natural Language Processing,30.1
+F335,EyGen: CCTV-Based Video Analytics Using Generative AI,Computer Vision; AI/ML; NLP; Cybersecurity; Software; Web Development,Cybersecurity,50.4
+F336,InspectraAI: Intelligent Code Analysis and Optimization Tool,Software; AI/ML; Web Development,Cybersecurity,62.6
+F337,Food Bridge,Software; Web Development,Cybersecurity,44.2
+F338,AI Commerce: AI-Integrated E-Commerce Platform,NLP; Speech/Audio Processing; AI/ML; Software; Web Development,Natural Language Processing,52.5
+F339,REVAMP (AI-Powered Personal Wardrobe Management and Sustainable Fashion Platform),Computer Vision; AI/ML; NLP; Software,Computer Vision,45.7
+F340,Optical Character Recognition - Urdu,Computer Vision; NLP; AI/ML; Software; Web Development,Computer Vision,43.8
+F341,CyberQanoon: AI-Powered Cyber Incident Complaint Handling System,NLP; AI/ML; Cybersecurity; Software; Web Development,Natural Language Processing,51.7
+F342,ADAGS – Accident Detection and Alert Generation System,Computer Vision; Embedded/IoT; AI/ML; Software; Web Development,Networks and Communications,40.1
+F343,GuardianNode,Computer Vision; AI/ML; Software; Web Development,Cybersecurity,34.3
+F344,Fleet Zone X,Embedded/IoT; Computer Vision; AI/ML; Software; Web Development,Cybersecurity,31.0
+F345,Document Verification System (DVS),Computer Vision; AI/ML; Cybersecurity; Software,Computer Vision,61.6
+F346,AI-Powered Attention Monitoring System,Computer Vision; AI/ML; Software; Web Development,Computer Vision,28.2
+F347,Signature Verification System (SVS),Computer Vision; AI/ML; Cybersecurity; Software,Cybersecurity,47.4
+F348,Smart FYP Handler,NLP; AI/ML; Software; Web Development,Natural Language Processing,41.5
+F349,NeuroLearn: Web-Based Intelligent Learning Platform,AI/ML; NLP; Software; Web Development,Cybersecurity,28.0
+F350,AI Powered Web VAPT Platform,Cybersecurity; Software; Web Development,Cybersecurity,92.2
+F351,MasSecEval (Multi Agent System Security Evaluation),Cybersecurity; AI/ML; NLP; Software; Web Development,Cybersecurity,71.4
+F352,Sign Language Recognition and Translation System Using Machine Learning and Computer Vision,Computer Vision; AI/ML; Accessibility; Speech/Audio Processing; Software; Web Development,Computer Vision,48.4
+F353,ReviewSense: An Automated Aspect-Based Sentiment Analysis System for Electronics,NLP; AI/ML; Software; Web Development,Natural Language Processing,39.9
+F354,AI Based Automatic Attendance System for Classrooms,Computer Vision; Embedded/IoT; AI/ML; Software,Cybersecurity,47.2
+F355,NAZIR - Offline Tracking & Health Monitoring System,Embedded/IoT; Wireless/RF; Healthcare/Biomedical; Software,Networks and Communications,48.6
+F356,GlucoTwin - AI-driven Insulin Dosage Prediction System,AI/ML; Healthcare/Biomedical; Mobile App; Software,Cybersecurity,22.5
+F357,Vérité AI: A Deepfake Detection Website with Explainable AI,AI/ML; Computer Vision; Speech/Audio Processing; Cybersecurity; Web Development,Computer Vision,52.2
+F358,Social Graph Reconstruction using Network Traffic Analysis (CONNEXUS),NLP; AI/ML; Cybersecurity; Software; Web Development,Natural Language Processing,47.3
+F359,VERITRACE (Social Media Based Information Diffusion Visualization System),AI/ML; NLP; Cybersecurity; Data Science/Analytics; Web Development,Natural Language Processing,39.0
+F360,AWAAZ - TTS Urdu: Neural Urdu Text-to-Speech with Voice Cloning,Speech/Audio Processing; NLP; AI/ML; Accessibility; Web Development,Natural Language Processing,66.9

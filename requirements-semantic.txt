@@ -1,0 +1,6 @@
+# Optional local / high-RAM extras (Sentence-Transformer semantic search + Jupyter notebooks)
+# On free 1 GB cloud tiers (e.g. Streamlit Community Cloud), use requirements.txt alone —
+# Idea Bridge automatically runs on fast TF-IDF matching with zero errors.
+-r requirements.txt
+sentence-transformers>=2.2
+notebook>=7.0

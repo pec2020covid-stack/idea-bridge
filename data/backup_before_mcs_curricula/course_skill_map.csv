@@ -1,0 +1,162 @@
+program,course_code,skill_id,skill_name,strength
+EE,EE-101,S061,Circuit analysis,1.0
+EE,EE-101,S067,"Lab instruments (oscilloscope, multimeter)",0.5
+EE,CS-101,S001,Python,0.6
+EE,CS-101,S002,C/C++,0.8
+EE,CS-101,S092,Problem solving,0.5
+EE,MA-101,S092,Problem solving,0.4
+EE,PH-101,S067,"Lab instruments (oscilloscope, multimeter)",0.3
+EE,HU-101,S089,Technical writing,0.6
+EE,HU-101,S090,Presentation,0.5
+EE,HU-102,S095,Research ethics and data privacy,0.2
+EE,EE-102,S061,Circuit analysis,1.0
+EE,EE-102,S063,SPICE/LTspice/Proteus simulation,0.4
+EE,CS-102,S007,Object-oriented programming,1.0
+EE,CS-102,S002,C/C++,0.6
+EE,CS-102,S003,Java,0.4
+EE,CS-102,S005,Git and version control,0.3
+EE,MA-102,S011,Statistics and probability,0.2
+EE,EE-103,S068,Soldering and hardware debugging,1.0
+EE,EE-103,S067,"Lab instruments (oscilloscope, multimeter)",0.6
+EE,EE-201,S062,"Analog circuit design (op-amps, filters)",0.7
+EE,EE-201,S063,SPICE/LTspice/Proteus simulation,0.6
+EE,EE-201,S067,"Lab instruments (oscilloscope, multimeter)",0.7
+EE,EE-202,S069,Digital logic design,1.0
+EE,EE-202,S065,Verilog/VHDL,0.4
+EE,CS-201,S006,Data structures and algorithms,1.0
+EE,CS-201,S001,Python,0.4
+EE,HU-201,S090,Presentation,0.8
+EE,HU-201,S091,Teamwork,0.6
+EE,HU-201,S089,Technical writing,0.5
+EE,EE-204,S085,FFT and spectral analysis,0.7
+EE,EE-204,S004,MATLAB,0.6
+EE,EE-204,S084,Digital filtering,0.4
+EE,EE-205,S062,"Analog circuit design (op-amps, filters)",1.0
+EE,EE-205,S063,SPICE/LTspice/Proteus simulation,0.8
+EE,EE-205,S064,PCB design (KiCad/Altium),0.3
+EE,EE-206,S043,RF and antenna basics,0.4
+EE,MA-202,S011,Statistics and probability,1.0
+EE,EE-207,S072,Electrical machines and motor control,1.0
+EE,EE-301,S053,Arduino,0.6
+EE,EE-301,S057,UART/I2C/SPI protocols,0.8
+EE,EE-301,S058,Sensor interfacing,0.7
+EE,EE-301,S002,C/C++,0.5
+EE,EE-302,S041,Modulation and communication theory,1.0
+EE,EE-302,S004,MATLAB,0.4
+EE,EE-303,S078,PID control and tuning,1.0
+EE,EE-303,S083,Simulink control design,0.7
+EE,EE-303,S079,State-space modelling,0.4
+EE,EE-303,S004,MATLAB,0.5
+EE,EE-304,S067,"Lab instruments (oscilloscope, multimeter)",1.0
+EE,EE-304,S058,Sensor interfacing,0.6
+EE,EE-305,S084,Digital filtering,1.0
+EE,EE-305,S085,FFT and spectral analysis,1.0
+EE,EE-305,S088,Signal feature extraction,0.5
+EE,EE-305,S004,MATLAB,0.6
+EE,EE-306,S071,Power electronics and converters,1.0
+EE,EE-306,S063,SPICE/LTspice/Proteus simulation,0.5
+EE,EE-307,S070,Power systems analysis,1.0
+EE,EE-307,S076,Power-flow tools (ETAP/PowerWorld/pandapower),0.5
+EE,EE-307,S075,MATLAB/Simulink power modelling,0.5
+EE,EE-308,S055,STM32/ARM microcontrollers,0.9
+EE,EE-308,S056,RTOS,0.6
+EE,EE-308,S054,ESP32,0.5
+EE,EE-308,S057,UART/I2C/SPI protocols,0.7
+EE,EE-308,S002,C/C++,0.7
+EE,MS-301,S093,Project management,0.4
+EE,EE-401,S094,Literature review,0.9
+EE,EE-401,S093,Project management,0.7
+EE,EE-401,S089,Technical writing,0.6
+EE,EE-401,S091,Teamwork,0.6
+EE,HU-401,S095,Research ethics and data privacy,0.8
+EE,MS-401,S090,Presentation,0.4
+EE,MS-401,S093,Project management,0.4
+EE,EE-402,S089,Technical writing,0.9
+EE,EE-402,S090,Presentation,0.8
+EE,EE-402,S093,Project management,0.7
+EE,MS-402,S093,Project management,1.0
+EE,EE-411,S014,Machine learning (scikit-learn),1.0
+EE,EE-411,S016,Model evaluation and validation,0.8
+EE,EE-411,S017,Feature engineering,0.6
+EE,EE-411,S001,Python,0.6
+EE,EE-411,S012,Pandas and NumPy,0.6
+EE,EE-412,S040,Wireless protocols (Wi-Fi/BLE/LoRa/Zigbee),0.8
+EE,EE-412,S041,Modulation and communication theory,0.7
+EE,EE-412,S043,RF and antenna basics,0.5
+EE,EE-413,S073,Solar PV system design,1.0
+EE,EE-413,S074,Battery management systems,0.6
+EE,EE-414,S065,Verilog/VHDL,0.7
+EE,EE-414,S069,Digital logic design,0.7
+EE,EE-415,S065,Verilog/VHDL,1.0
+EE,EE-415,S066,FPGA toolchains (Vivado/Quartus),1.0
+EE,EE-416,S080,ROS,0.8
+EE,EE-416,S081,Robot kinematics,1.0
+EE,EE-416,S078,PID control and tuning,0.5
+EE,EE-417,S079,State-space modelling,1.0
+EE,EE-417,S083,Simulink control design,0.8
+EE,EE-418,S059,MQTT and IoT cloud,1.0
+EE,EE-418,S040,Wireless protocols (Wi-Fi/BLE/LoRa/Zigbee),0.7
+EE,EE-418,S054,ESP32,0.8
+EE,EE-418,S060,Raspberry Pi and embedded Linux,0.5
+EE,EE-419,S038,TCP/IP networking,1.0
+EE,EE-419,S039,Routing and switching,0.7
+EE,EE-419,S044,Network simulation (NS-3/Packet Tracer),0.5
+EE,EE-420,S043,RF and antenna basics,1.0
+EE,EE-421,S086,Biomedical signal processing (ECG/EMG),0.8
+EE,EE-421,S062,"Analog circuit design (op-amps, filters)",0.5
+EE,EE-422,S015,Deep learning (PyTorch/TensorFlow),1.0
+EE,EE-422,S028,CNNs for image classification,0.6
+EE,EE-422,S016,Model evaluation and validation,0.6
+EE,EE-423,S070,Power systems analysis,0.6
+EE,EE-423,S076,Power-flow tools (ETAP/PowerWorld/pandapower),0.7
+EE,EE-423,S018,Time-series forecasting,0.4
+EE,EE-424,S027,Image processing (OpenCV),1.0
+EE,EE-424,S028,CNNs for image classification,0.7
+EE,EE-424,S029,Object detection (YOLO),0.6
+CS,CS-101,S001,Python,0.6
+CS,CS-101,S002,C/C++,0.8
+CS,CS-101,S092,Problem solving,0.5
+CS,HU-101,S089,Technical writing,0.6
+CS,HU-101,S090,Presentation,0.5
+CS,CS-110,S092,Problem solving,0.6
+CS,CS-102,S007,Object-oriented programming,1.0
+CS,CS-102,S003,Java,0.6
+CS,CS-102,S005,Git and version control,0.4
+CS,CS-201,S006,Data structures and algorithms,1.0
+CS,CS-202,S008,SQL,1.0
+CS,CS-203,S069,Digital logic design,0.5
+CS,CS-203,S002,C/C++,0.4
+CS,MA-202,S011,Statistics and probability,1.0
+CS,CS-301,S036,Linux and system administration,0.8
+CS,CS-302,S051,Requirements and UML design,1.0
+CS,CS-302,S047,Software testing,0.7
+CS,CS-302,S093,Project management,0.4
+CS,CS-303,S038,TCP/IP networking,1.0
+CS,CS-303,S039,Routing and switching,0.6
+CS,CS-304,S006,Data structures and algorithms,1.0
+CS,CS-305,S014,Machine learning (scikit-learn),0.5
+CS,CS-305,S001,Python,0.6
+CS,CS-306,S045,Web development (HTML/CSS/JS),1.0
+CS,CS-306,S046,Backend APIs (Flask/FastAPI),0.8
+CS,CS-401,S014,Machine learning (scikit-learn),1.0
+CS,CS-401,S016,Model evaluation and validation,0.8
+CS,CS-401,S012,Pandas and NumPy,0.6
+CS,CS-490,S094,Literature review,0.9
+CS,CS-490,S093,Project management,0.7
+CS,CS-491,S089,Technical writing,0.9
+CS,CS-491,S090,Presentation,0.8
+CS,CS-402,S032,Network security fundamentals,1.0
+CS,CS-402,S034,Cryptography basics,0.8
+CS,CS-402,S037,"Security tools (Wireshark, Nmap)",0.5
+CS,CS-403,S048,Cloud platforms (AWS/Azure/GCP),1.0
+CS,CS-403,S049,Docker and containers,0.7
+CS,CS-403,S050,CI/CD,0.5
+CS,CS-404,S022,Text preprocessing and tokenization,1.0
+CS,CS-404,S024,Text classification,0.8
+CS,CS-404,S023,Transformers and LLMs,0.6
+CS,CS-404,S026,Information retrieval and embeddings,0.6
+CS,CS-405,S027,Image processing (OpenCV),1.0
+CS,CS-405,S028,CNNs for image classification,0.8
+CS,CS-405,S029,Object detection (YOLO),0.6
+CS,CS-406,S015,Deep learning (PyTorch/TensorFlow),1.0
+CS,CS-406,S016,Model evaluation and validation,0.6

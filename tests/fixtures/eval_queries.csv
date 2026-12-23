@@ -1,0 +1,19 @@
+query_id,query_text,program
+Q01,Explainable Urdu-English phishing message detection,CS
+Q02,Student attendance prediction,CS
+Q03,Crop disease detection using mobile phone images,Interdisciplinary
+Q04,Smart energy monitoring for homes,EE
+Q05,Network intrusion detection with machine learning,CS
+Q06,Sign language recognition,Interdisciplinary
+Q07,Navigation aid for blind people,Interdisciplinary
+Q08,Explainable student risk prediction,CS
+Q09,Solar panel tracking system,EE
+Q10,Electricity load forecasting,EE
+Q11,Motor fault detection from vibration,EE
+Q12,PID controlled robot,EE
+Q13,FPGA digital filter design,EE
+Q14,LoRa sensor network for agriculture,EE
+Q15,Battery state estimation for electric vehicles,EE
+Q16,Recognising radio modulation types with neural networks,EE
+Q17,Keeping track of which appliances waste power,EE
+Q18,Detecting power theft,EE

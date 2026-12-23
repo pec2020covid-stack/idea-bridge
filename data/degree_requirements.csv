@@ -1,0 +1,5 @@
+program,core_credits_required,elective_credits_required,total_credits_required,source,notes
+EE,124,12,136,NUST MCS BE Electrical Engineering (mcs.nust.edu.pk & NUST Unified Curriculum; verify batch handbook),4-year NUST MCS BE Electrical Engineering (~136 Cr: 124 core + 12 technical electives).
+SE,124,12,136,NUST MCS BE Software Engineering (mcs.nust.edu.pk & NUST BESE Curriculum; verify batch handbook),4-year NUST MCS BE Software Engineering (~136 Cr: 124 core + 12 SE/CS electives).
+IS,124,12,136,NUST MCS BE Information Security (mcs.nust.edu.pk & NUST BE-IS Curriculum; verify batch handbook),4-year NUST MCS BE Information Security (~136 Cr: 124 core + 12 IS electives).
+CS,63,6,69,Synthetic MCS-like (replace with official MCS catalog),Limited CS extension used only to demonstrate the program field.

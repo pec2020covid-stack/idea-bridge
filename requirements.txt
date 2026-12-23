@@ -1,0 +1,16 @@
+# Idea Bridge — Production & Cloud Requirements (fast build, low RAM)
+# Install with:  pip install -r requirements.txt
+# For optional local/high-RAM Sentence-Transformer semantic search + Jupyter notebooks:
+#   pip install -r requirements-semantic.txt
+streamlit>=1.57
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+networkx>=3.0
+requests>=2.31
+joblib>=1.3
+matplotlib>=3.7
+scipy>=1.10
+Pillow>=10.0
+psycopg2-binary>=2.9
+pytest>=7.0

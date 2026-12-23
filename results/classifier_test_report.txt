@@ -1,0 +1,17 @@
+Selected by 5-fold CV macro-F1: TF-IDF + Logistic Regression
+Train size 2560, test size 640
+
+                                precision    recall  f1-score   support
+
+               Computer Vision      0.896     0.863     0.879        80
+     Control and Power Systems      0.895     0.850     0.872        80
+                 Cybersecurity      0.824     0.762     0.792        80
+Hardware Architecture and VLSI      0.833     0.938     0.882        80
+   Natural Language Processing      0.822     0.925     0.871        80
+   Networks and Communications      0.763     0.725     0.744        80
+                      Robotics      0.886     0.875     0.881        80
+             Signal Processing      0.846     0.825     0.835        80
+
+                      accuracy                          0.845       640
+                     macro avg      0.846     0.845     0.844       640
+                  weighted avg      0.846     0.845     0.844       640

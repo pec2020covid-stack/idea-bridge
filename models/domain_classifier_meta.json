@@ -1,0 +1,17 @@
+{
+  "model": "TF-IDF + Logistic Regression",
+  "n_samples": 3200,
+  "classes": [
+    "Computer Vision",
+    "Control and Power Systems",
+    "Cybersecurity",
+    "Hardware Architecture and VLSI",
+    "Natural Language Processing",
+    "Networks and Communications",
+    "Robotics",
+    "Signal Processing"
+  ],
+  "test_macro_f1": 0.8444,
+  "trained_on": "2026-12-07",
+  "data": "arXiv abstracts labelled by primary category"
+}
