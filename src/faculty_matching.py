@@ -8,9 +8,39 @@ import pandas as pd
 from src.recommender import TfidfRanker, faculty_text, rank
 
 
-def prepare_faculty(faculty: pd.DataFrame) -> tuple:
+FORMER_OR_OFFCAMPUS_MARKERS = (
+    "former mcs",
+    "former/visiting",
+    "former nust",
+    "university of sharjah",
+    "sunway university",
+    "bahria university",
+    "university of glasgow",
+    "king faisal university",
+)
+
+
+def is_former_or_offcampus(availability: str, designation: str = "") -> bool:
+    """Return True when a faculty profile is explicitly flagged as former MCS or relocated overseas."""
+    text = f"{availability or ''} {designation or ''}".lower()
+    if "tenured mcs faculty" in text:
+        return False
+    return any(marker in text for marker in FORMER_OR_OFFCAMPUS_MARKERS)
+
+
+def filter_active_faculty(faculty: pd.DataFrame) -> pd.DataFrame:
+    """Exclude confirmed former/overseas MCS faculty while preserving active on-campus professors."""
+    if faculty.empty:
+        return faculty.copy()
+    avail = faculty["availability"] if "availability" in faculty.columns else pd.Series("", index=faculty.index)
+    desig = faculty["designation"] if "designation" in faculty.columns else pd.Series("", index=faculty.index)
+    keep = [not is_former_or_offcampus(a, d) for a, d in zip(avail, desig)]
+    return faculty.loc[keep].reset_index(drop=True)
+
+
+def prepare_faculty(faculty: pd.DataFrame, active_only: bool = False) -> tuple:
     """Split into usable profiles and skipped (incomplete) profiles."""
-    f = faculty.copy()
+    f = filter_active_faculty(faculty) if active_only else faculty.copy()
     f["text"] = f.apply(faculty_text, axis=1)
     usable = f[f["text"].str.strip() != ""].reset_index(drop=True)
     skipped = f[f["text"].str.strip() == ""].faculty_name.tolist()
@@ -18,8 +48,8 @@ def prepare_faculty(faculty: pd.DataFrame) -> tuple:
 
 
 def match_faculty(faculty: pd.DataFrame, topic: str, method: str = "tfidf", emb_ranker=None,
-                  tfidf_ranker: TfidfRanker = None, top_k: int = 5) -> dict:
-    usable, skipped = prepare_faculty(faculty)
+                  tfidf_ranker: TfidfRanker = None, top_k: int = 5, active_only: bool = False) -> dict:
+    usable, skipped = prepare_faculty(faculty, active_only=active_only)
     msgs = []
     if skipped:
         msgs.append(f"Skipped {len(skipped)} profile(s) with no research information: {', '.join(skipped)}.")

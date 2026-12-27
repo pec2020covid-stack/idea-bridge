@@ -26,7 +26,7 @@ from src.custom_fyp_validator import ALT_MODES, EXAMPLE_CUSTOM_IDEAS, extract_cu
 from src.data_loader import DISCLAIMERS, PROGRAM_LABELS, PROGRAMS, ROOT, DataError, filter_by_program, load_csv, split_list
 from src.degree_audit import blocked_table, build_prerequisite_graph, eligible_table, run_audit
 from src.domain_classifier import load_model, predict_domain
-from src.faculty_matching import draft_faculty_email, match_faculty, prepare_faculty
+from src.faculty_matching import draft_faculty_email, filter_active_faculty, match_faculty, prepare_faculty
 from src.google_auth import (build_google_auth_url, exchange_google_code, get_google_oauth_config,
                              google_oauth_configured, make_oauth_state, verify_oauth_state)
 from src.icons_3d import GOOGLE_G_DATA_URI, GOOGLE_G_SVG, icon_3d, tab_bar_3d_css
@@ -154,6 +154,7 @@ TAB_ICON_GROUPS = {
     "tabs_market_check": ["edit_doc", "folder"],
     "tabs_jobhunt": ["jobs", "career", "cv_doc", "trends"],
     "tabs_finder": ["jobs", "search"],
+    "tabs_proposal": ["calendar", "grad_cap", "proposal"],
 }
 
 
@@ -964,8 +965,10 @@ def idea_rankers(program: str, with_embeddings: bool):
 
 
 @st.cache_resource(show_spinner=False)
-def faculty_rankers(program: str, with_embeddings: bool):
+def faculty_rankers(program: str, with_embeddings: bool, active_only: bool = True):
     fac = C["faculty_profiles"] if program == "ALL" else filter_by_program(C["faculty_profiles"], program)
+    if active_only:
+        fac = filter_active_faculty(fac)
     usable, skipped = prepare_faculty(fac)
     tf = TfidfRanker(usable["text"]) if not usable.empty else None
     emb = EmbeddingRanker(usable["text"].tolist(), model=get_embed_model()[0]) if (with_embeddings and not usable.empty) else None
@@ -2025,16 +2028,16 @@ def page_career():
             st.caption(f"Live public job-API snapshot mentions: {hits_str}")
         st.caption(f"Sources: {'; '.join(rm['sources'])} · Updated {rm['last_updated']}")
         disclaimer("market")
-    st.subheader("Historical job-market information")
     jm = job_market_panel(role.role_id, C["job_market_skills"], C["salary_ranges"])
-    if jm["skills"] is not None:
-        st.dataframe(jm["skills"], hide_index=True)
+    if jm["skills"] is not None or jm["salary"] is not None:
+        st.subheader("Historical job-market & salary archives")
+        if jm["skills"] is not None:
+            st.dataframe(jm["skills"], hide_index=True)
+        if jm["salary"] is not None:
+            st.dataframe(jm["salary"], hide_index=True)
     else:
-        st.info(jm["skills_msg"])
-    if jm["salary"] is not None:
-        st.dataframe(jm["salary"], hide_index=True)
-    else:
-        st.info(jm["salary_msg"])
+        st.caption(":material/info: Role-level salary ranges are intentionally omitted until an authorized "
+                   "Pakistan/NUST compensation dataset is loaded — Idea Bridge never fabricates salaries.")
     st.caption(f"Role-skill source: {role.source}. {('O*NET reference: ' + role.onet_reference) if role.onet_reference else ''}")
     with st.expander("Compare all roles"):
         all_scores = [(r.role_name, compute_alignment(C["role_skill_weights"][C["role_skill_weights"].role_id == r.role_id],
@@ -2331,7 +2334,7 @@ def render_proposal_pack_section(
         have_skills=have_skills,
         need_skills=need_skills,
     )
-    t_sched, t_viva, t_doc = st.tabs(["16-Week Timeline", "5 Viva Defense Q&A", "Full Proposal Preview"])
+    t_sched, t_viva, t_doc = st.tabs(["16-Week Timeline", "5 Viva Defense Q&A", "Full Proposal Preview"], key="tabs_proposal")
     with t_sched:
         st.dataframe(pd.DataFrame(pack["timeline"], columns=["Phase", "Milestone", "Expected Deliverable"]), hide_index=True, width="stretch")
     with t_viva:
@@ -2472,8 +2475,9 @@ def page_fyp(embedded: bool = False):
     else:
         res, warn = ranked(method)
         scope = "all MCS programs" if all_programs else f"the {program} + interdisciplinary catalog"
-        st.caption(f"Method used: **{METHODS[method]}** · {len(ideas)} ideas searched in {scope} · "
-                   "† professor profile details inferred, verify")
+        has_inferred = (C["faculty_profiles"].get("data_confidence", pd.Series("", index=C["faculty_profiles"].index)) == "Medium").any()
+        inf_note = " · † professor profile details inferred, verify" if has_inferred else ""
+        st.caption(f"Method used: **{METHODS[method]}** · {len(ideas)} ideas searched in {scope}{inf_note}")
         if warn:
             st.warning(warn)
         if res.empty and not warn:
@@ -2677,12 +2681,18 @@ def page_faculty():
     topic = st.text_input("Your FYP topic", key="fac_topic",
                           placeholder="e.g. Explainable machine learning for network intrusion detection")
     method = method_picker("fac_method")
-    all_programs = st.checkbox("Include faculty from all MCS departments", value=True)
+    c_f1, c_f2 = st.columns(2)
+    all_programs = c_f1.checkbox("Include faculty from all MCS departments", value=True)
+    active_only = c_f2.checkbox(
+        "Active on-campus MCS faculty only (hide former/overseas)",
+        value=True,
+        help="Uncheck to include former MCS / overseas collaborators who supervised past archived FYPs.",
+    )
     if not topic.strip():
         st.info("Enter your FYP topic to see MCS faculty matched by their public research interests and past supervised FYPs.")
         disclaimer("faculty")
         return
-    fac, tf, emb = faculty_rankers("ALL" if all_programs else program, with_embeddings=(method != "tfidf"))
+    fac, tf, emb = faculty_rankers("ALL" if all_programs else program, with_embeddings=(method != "tfidf"), active_only=active_only)
     out = match_faculty(fac, topic, method, emb_ranker=emb, tfidf_ranker=tf, top_k=5)
     for m in out["messages"]:
         st.caption(m)
@@ -3061,7 +3071,8 @@ def page_admin():
             else:
                 st.error("Catalog issues detected:\n- " + "\n- ".join(hq["problems"]))
             h1, h2, h3, h4 = st.columns(4)
-            h1.metric("MCS Faculty", hq["faculty_total"], f"{hq['faculty_inferred']} inferred (†)", delta_color="off")
+            inf_delta = f"{hq['faculty_inferred']} inferred (†)" if hq["faculty_inferred"] else "All verified (0 inferred)"
+            h1.metric("MCS Faculty", hq["faculty_total"], inf_delta, delta_color="off")
             h2.metric("Missing Faculty URLs", hq["faculty_missing_url"], f"{hq['faculty_verify_status']} campus-status checks", delta_color="off")
             h3.metric("FYP Ideas", hq["ideas_total"], f"{hq['ideas_archive']} archive · {hq['ideas_curated']} curated", delta_color="off")
             h4.metric("Offline Paper Cache", f"{hq['cached_paper_topics']} topics", f"{hq['cached_papers_total']} papers saved", delta_color="off")
@@ -4096,7 +4107,7 @@ def page_blueprint():
         st.dataframe(ds_hits[["dataset_id", "name", "domain", "license", "url"]], hide_index=True,
                      column_config={"url": st.column_config.LinkColumn("url")})
 
-    st.markdown("**Related research papers (instant from your 3,173-paper offline cache)**")
+    st.markdown(f"**Related research papers (instant from your {_cached_paper_count():,}-paper offline cache)**")
     paper_query = (split_list(_val(picked_row, "paper_keywords").replace(",", ";"))[0]
                    if picked_row is not None and _val(picked_row, "paper_keywords") else bp_title)
     live_bp_papers = st.toggle("Fetch fresh live papers from Semantic Scholar / arXiv", value=False, key="bp_live_papers")
