@@ -1065,8 +1065,13 @@ def save(item_type, item_id, label):
 def _handle_google_oauth_callback():
     """Complete Google OAuth 2.0 redirect callback if ?code=... is present in URL."""
     qp = st.query_params
-    code = qp.get("code", "")
-    state = qp.get("state", "")
+    err = str(qp.get("error", "") or "").strip()
+    if err:
+        st.warning(f"Google sign-in was cancelled or blocked ({err}). Please try again.")
+        st.query_params.clear()
+        return
+    code = str(qp.get("code", "") or "").strip()
+    state = str(qp.get("state", "") or "").strip()
     if not code:
         return
     cfg = get_google_oauth_config(_secret_opt)
@@ -1226,7 +1231,7 @@ def page_login():
                 oauth_state = make_oauth_state(g_cfg)
                 auth_url = build_google_auth_url(g_cfg, oauth_state)
                 st.markdown(
-                    f"<a class='google-oauth-btn' href='{_esc(auth_url)}' target='_top'>"
+                    f"<a class='google-oauth-btn' href='{_esc(auth_url)}' target='_blank' rel='noopener noreferrer'>"
                     f"{GOOGLE_G_SVG}<span>Continue with Google</span></a>",
                     unsafe_allow_html=True,
                 )
