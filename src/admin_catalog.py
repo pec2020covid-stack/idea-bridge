@@ -19,6 +19,7 @@ from src.paper_api import load_cache
 ADMIN_PASSWORD_ENV = "IDEA_BRIDGE_ADMIN_PASSWORD"
 HIDE_DEMO_ADMIN_ENV = "IDEA_BRIDGE_HIDE_DEMO_ADMIN"
 HIDE_DEMO_USERS_ENV = "IDEA_BRIDGE_HIDE_DEMO_USERS"
+ALLOW_CLOUD_DEMOS_ENV = "IDEA_BRIDGE_ALLOW_CLOUD_DEMOS"
 
 
 def configured_admin_password(secret_override: str = "") -> str:
@@ -34,6 +35,24 @@ def hide_demo_admin_enabled(secret_override: str = "") -> bool:
 def hide_demo_users_enabled(secret_override: str = "") -> bool:
     val = (secret_override or os.environ.get(HIDE_DEMO_USERS_ENV, "")).strip().lower()
     return val in ("1", "true", "yes")
+
+
+def should_hide_demo_users(
+    hide_secret: str = "",
+    is_cloud_pg: bool = False,
+    allow_cloud_secret: str = "",
+) -> bool:
+    """Hide student/advisor demo accounts in production cloud DBs or when explicitly configured.
+
+    Admin Sign-In stays accessible separately via IDEA_BRIDGE_ADMIN_PASSWORD so the owner can
+    perform daily health checks while real students only see Google & Email sign-in.
+    """
+    if hide_demo_users_enabled(hide_secret):
+        return True
+    if is_cloud_pg:
+        allow_val = (allow_cloud_secret or os.environ.get(ALLOW_CLOUD_DEMOS_ENV, "")).strip().lower()
+        return allow_val not in ("1", "true", "yes")
+    return False
 
 
 def verify_admin_password(entered: str, secret_override: str = "") -> tuple:

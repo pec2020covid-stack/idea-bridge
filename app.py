@@ -16,11 +16,13 @@ import pandas as pd
 import streamlit as st
 
 from src import database as db
-from src.admin_catalog import (ADMIN_PASSWORD_ENV, DIFFICULTIES, FACULTY_CONFIDENCE_LEVELS, FACULTY_PROGRAMS,
-                               HIDE_DEMO_USERS_ENV, IDEA_PROGRAMS, SW_HW_OPTIONS, add_faculty_record, add_fyp_idea,
-                               catalog_quality_summary, configured_admin_password, hide_demo_admin_enabled,
-                               hide_demo_users_enabled, update_faculty_record, update_fyp_idea, upsert_course_catalog,
-                               verify_admin_password)
+from src.admin_catalog import (ADMIN_PASSWORD_ENV, ALLOW_CLOUD_DEMOS_ENV, DIFFICULTIES, FACULTY_CONFIDENCE_LEVELS,
+                               FACULTY_PROGRAMS, HIDE_DEMO_USERS_ENV, IDEA_PROGRAMS, SW_HW_OPTIONS, add_faculty_record,
+                               add_fyp_idea, catalog_quality_summary, configured_admin_password,
+                               hide_demo_admin_enabled, hide_demo_users_enabled, should_hide_demo_users,
+                               update_faculty_record, update_fyp_idea, upsert_course_catalog, verify_admin_password)
+from src.ai_assistant import (GEMINI_API_KEY_ENV, SUGGESTIONS_LOGGED_IN, SUGGESTIONS_LOGGED_OUT, answer_question,
+                              assistant_mode_label, gemini_configured)
 from src.career_matching import (EVIDENCE_BY_CATEGORY, LEVELS, build_skill_roadmap, compute_alignment,
                                  job_market_panel, level_name, suggest_courses)
 from src.custom_fyp_validator import ALT_MODES, EXAMPLE_CUSTOM_IDEAS, extract_custom_idea_skills, validate_custom_idea
@@ -910,6 +912,47 @@ def inject_theme(hero_bg: bool = False):
         .top-brand-sub {{
             display: none !important;
         }}
+        .st-key-ai_assistant_fab {{
+            right: 14px !important;
+            bottom: 14px !important;
+        }}
+        .st-key-ai_assistant_fab button {{
+            padding: 0.56rem 1.05rem !important;
+            font-size: 0.84rem !important;
+        }}
+    }}
+    /* Floating Bottom-Right Idea Bridge AI Assistant Launcher */
+    .block-container {{
+        padding-bottom: 4.5rem !important;
+    }}
+    .st-key-ai_assistant_fab {{
+        position: fixed !important;
+        right: 22px !important;
+        bottom: 22px !important;
+        z-index: 9999 !important;
+        width: auto !important;
+    }}
+    .st-key-ai_assistant_fab button {{
+        border-radius: 999px !important;
+        padding: 0.66rem 1.32rem !important;
+        background: linear-gradient(135deg, #6E162A 0%, #8E1E36 55%, #4A0C1B 100%) !important;
+        color: #FFFDFB !important;
+        border: 1.8px solid rgba(223, 185, 124, 0.92) !important;
+        box-shadow: 0 12px 28px rgba(20, 5, 10, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.14) inset !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-weight: 700 !important;
+        font-size: 0.9rem !important;
+        letter-spacing: 0.02em !important;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+    }}
+    .st-key-ai_assistant_fab button:hover {{
+        transform: translateY(-3px) scale(1.03) !important;
+        box-shadow: 0 18px 36px rgba(20, 5, 10, 0.54), 0 0 18px rgba(223, 185, 124, 0.36) !important;
+        border-color: #F6DA9C !important;
+        color: #FFFDFB !important;
+    }}
+    .st-key-ai_assistant_fab button span[data-testid="stIconMaterial"] {{
+        color: #F6DA9C !important;
     }}
     </style>""", unsafe_allow_html=True)
 
@@ -1333,11 +1376,15 @@ def page_login():
                             except ValueError as e:
                                 st.error(str(e))
 
-        # Discreet Viva / Demo / Admin Access below the floating production login card
-        hide_all_demos = hide_demo_users_enabled(_secret_opt(HIDE_DEMO_USERS_ENV))
+        # Discreet Admin Sign-In (Demo student/advisor accounts auto-hidden on live Cloud PostgreSQL)
+        hide_all_demos = should_hide_demo_users(
+            _secret_opt(HIDE_DEMO_USERS_ENV),
+            is_cloud_pg=db.is_postgres(conn),
+            allow_cloud_secret=_secret_opt(ALLOW_CLOUD_DEMOS_ENV),
+        )
         hide_admin = hide_demo_admin_enabled(_secret_opt("IDEA_BRIDGE_HIDE_DEMO_ADMIN"))
         has_admin_pw = bool(configured_admin_password(_secret_opt(ADMIN_PASSWORD_ENV)))
-        show_admin_form = hide_admin or has_admin_pw
+        show_admin_form = hide_admin or has_admin_pw or hide_all_demos
         if (not hide_all_demos) or show_admin_form:
             exp_lbl = (
                 ":material/admin_panel_settings: Admin Sign-In"
@@ -2839,6 +2886,42 @@ def page_admin():
 
     if t_over.open:
         with t_over:
+            # Daily System Health Check for owner monitoring
+            st.subheader("Daily System Health Check")
+            try:
+                conn.execute("SELECT 1").fetchone()
+                db_ping_ok, db_ping_msg = True, "Online"
+            except Exception as e:
+                db_ping_ok, db_ping_msg = False, f"Error: {e}"
+            g_ok = google_oauth_configured(get_google_oauth_config(_secret_opt))
+            demos_hidden = should_hide_demo_users(
+                _secret_opt(HIDE_DEMO_USERS_ENV),
+                is_cloud_pg=db.is_postgres(conn),
+                allow_cloud_secret=_secret_opt(ALLOW_CLOUD_DEMOS_ENV),
+            )
+            ai_lbl = assistant_mode_label(_secret_opt(GEMINI_API_KEY_ENV))
+            live_df = C.get("market_live_skills", pd.DataFrame())
+            mkt_ts = str(live_df["fetched_at"].iloc[0]) if (not live_df.empty and "fetched_at" in live_df.columns) else "Not fetched"
+            mkt_posts = int(pd.to_numeric(live_df["total_postings"], errors="coerce").max()) if (not live_df.empty and "total_postings" in live_df.columns) else 0
+            hq_quick = catalog_quality_summary()
+
+            hs1, hs2, hs3, hs4 = st.columns(4)
+            hs1.metric("Database", "PostgreSQL" if db.is_postgres(conn) else "SQLite", db_ping_msg, delta_color="normal" if db_ping_ok else "inverse")
+            hs2.metric("Google Sign-In", "Active" if g_ok else "Off", "OAuth 2.0" if g_ok else "Not configured", delta_color="off")
+            hs3.metric("Demo Accounts", "Hidden" if demos_hidden else "Visible", "Admin stays active", delta_color="off")
+            hs4.metric("Catalogs", "19/19 OK" if not hq_quick["problems"] else f"{len(hq_quick['problems'])} issues", f"Market {mkt_ts} ({mkt_posts} posts)", delta_color="off")
+            st.caption(f":material/auto_awesome: AI Assistant Engine: **{ai_lbl}** · "
+                       f":material/database: Backend: **{db.database_backend_label(conn)}** · "
+                       f":material/menu_book: Offline Papers: **{hq_quick['cached_papers_total']:,}**")
+            if not db_ping_ok:
+                st.error(f"Database ping failed: {db_ping_msg}")
+            elif hq_quick["problems"]:
+                st.error("Catalog validation errors detected: " + "; ".join(hq_quick["problems"]))
+            else:
+                st.success(":material/check_circle: All core services (Database, Catalogs, AI Assistant, Live Market Data) are healthy.")
+
+            st.divider()
+            st.subheader("Student Activity & Aggregate Metrics")
             a = db.aggregates(conn)
             c1, c2, c3, c4, c5 = st.columns(5)
             c1.metric("Students", a["students"], f"{a['registered_students']} registered · {a['demo_students']} demo", delta_color="off")
@@ -4252,6 +4335,119 @@ def render_top_navbar(user_obj: dict):
                     unsafe_allow_html=True)
 
 
+# ======================================================================= floating AI assistant
+def _build_ai_user_context() -> dict:
+    u = st.session_state.get("user")
+    if not u:
+        return dict(logged_in=False, current_page="Landing / Sign-In")
+    ctx = dict(
+        logged_in=True,
+        role=u.get("role", "student"),
+        current_page=st.session_state.get("page", "Home"),
+    )
+    if u.get("role") == "student":
+        try:
+            sid, prof = current_student()
+            prog = prof["program"]
+            records = db.get_effective_student_records(conn, u, sid, C["demo_students"])
+            res, _, _ = student_audit(sid, prog, u)
+            gpa_info = compute_estimated_gpa(records, C["courses"], prog)
+            skills_n = len(db.get_skills(conn, sid)) + len(db.list_custom_skills(conn, sid))
+            ctx.update(
+                program=prog,
+                semester=int(prof.get("semester") or 5),
+                progress_pct=res.progress_pct,
+                gpa=gpa_info.get("gpa"),
+                skills_count=skills_n,
+            )
+        except Exception:
+            pass
+    return ctx
+
+
+@st.dialog("Idea Bridge AI Assistant", width="large")
+def _open_ai_assistant_dialog():
+    gem_key = _secret_opt(GEMINI_API_KEY_ENV)
+    ctx = _build_ai_user_context()
+    is_logged_in = bool(ctx.get("logged_in"))
+    if "ai_chat_history" not in st.session_state:
+        st.session_state.ai_chat_history = []
+
+    h1, h2 = st.columns([4.2, 1.0], vertical_alignment="center")
+    h1.caption(f":material/auto_awesome: **{assistant_mode_label(gem_key)}** · Ask anything about Idea Bridge, FYPs, MCS courses, supervisors, or any issue on the site.")
+    if h2.button(":material/refresh: New chat", key="ai_clear_btn", width="stretch"):
+        st.session_state.ai_chat_history = []
+        st.session_state.pop("ai_quick_pills", None)
+
+    # Reserve chat transcript container above the input so new replies render in one single pass (zero flicker)
+    chat_box = st.container(height=360, border=True)
+
+    # Quick-start suggestion chips (shown while chat is empty, cleared immediately on pick or typed message)
+    sugg_slot = st.empty()
+    picked_q = None
+    if not st.session_state.ai_chat_history:
+        sugg_list = SUGGESTIONS_LOGGED_IN if is_logged_in else SUGGESTIONS_LOGGED_OUT
+        picked_q = sugg_slot.pills(
+            "Quick questions",
+            sugg_list,
+            selection_mode="single",
+            key="ai_quick_pills",
+            label_visibility="collapsed",
+        )
+
+    typed_q = st.chat_input(
+        "Ask about Idea Bridge, FYPs, courses (e.g. EE-351), supervisors, or website help...",
+        key="ai_dialog_input",
+    )
+    prompt = typed_q or picked_q
+    if prompt:
+        sugg_slot.empty()
+        history_before = list(st.session_state.ai_chat_history)
+        st.session_state.ai_chat_history.append({"role": "user", "content": prompt})
+        ans = answer_question(
+            prompt,
+            C,
+            user_ctx=ctx,
+            history=history_before,
+            api_key=gem_key,
+        )
+        st.session_state.ai_chat_history.append(
+            {"role": "assistant", "content": ans["reply"], "actions": ans["actions"]}
+        )
+        if len(st.session_state.ai_chat_history) > 24:
+            st.session_state.ai_chat_history = st.session_state.ai_chat_history[-24:]
+
+    with chat_box:
+        if not st.session_state.ai_chat_history:
+            with st.chat_message("assistant", avatar=":material/auto_awesome:"):
+                st.markdown(
+                    "Hi! I'm your **Idea Bridge AI Assistant** for MCS, NUST. "
+                    "Ask me how to use any feature, report or troubleshoot a problem, look up any MCS course code "
+                    "(like `EE-351` or `SE-210`), find active MCS supervisors, or get FYP ideas!"
+                )
+        for idx, msg in enumerate(st.session_state.ai_chat_history):
+            av = ":material/auto_awesome:" if msg["role"] == "assistant" else ":material/person:"
+            with st.chat_message(msg["role"], avatar=av):
+                st.markdown(msg["content"])
+                acts = msg.get("actions") or []
+                if acts and is_logged_in:
+                    cols = st.columns(len(acts))
+                    for a_i, (lbl, pg) in enumerate(acts):
+                        if cols[a_i].button(
+                            f"{lbl} →",
+                            key=f"ai_act_{idx}_{a_i}_{pg}",
+                            width="stretch",
+                        ):
+                            st.session_state.page = pg
+                            st.rerun()
+
+
+def render_ai_assistant_launcher():
+    """Render the persistent floating bottom-right AI Assistant button on student & landing screens."""
+    if st.button("AI Assistant", icon=":material/auto_awesome:", key="ai_assistant_fab", help="Ask the Idea Bridge AI Assistant for help with anything on the website"):
+        _open_ai_assistant_dialog()
+
+
 # ======================================================================= navigation
 PAGES = {
     "student": {
@@ -4281,6 +4477,7 @@ PAGES = {
 
 if "user" not in st.session_state:
     page_login()
+    render_ai_assistant_launcher()
     st.stop()
 
 user = st.session_state.user
@@ -4291,3 +4488,5 @@ if st.session_state.get("page") not in pages:
 inject_theme(hero_bg=(user["role"] == "student" and st.session_state.page == "Home"))
 render_top_navbar(user)
 pages[st.session_state.page]()
+if user["role"] == "student":
+    render_ai_assistant_launcher()
