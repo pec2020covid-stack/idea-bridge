@@ -4374,7 +4374,7 @@ def _open_ai_assistant_dialog():
         st.session_state.ai_chat_history = []
 
     h1, h2 = st.columns([4.2, 1.0], vertical_alignment="center")
-    h1.caption(f":material/auto_awesome: **{assistant_mode_label(gem_key)}** · Ask anything about Idea Bridge, FYPs, MCS courses, supervisors, or any issue on the site.")
+    h1.caption(":material/auto_awesome: **Idea Bridge AI** · Ask anything about Idea Bridge, FYPs, MCS courses, supervisors, or any issue on the site.")
     if h2.button(":material/refresh: New chat", key="ai_clear_btn", width="stretch"):
         st.session_state.ai_chat_history = []
         st.session_state.pop("ai_quick_pills", None)
