@@ -1226,7 +1226,7 @@ def page_login():
                 oauth_state = make_oauth_state(g_cfg)
                 auth_url = build_google_auth_url(g_cfg, oauth_state)
                 st.markdown(
-                    f"<a class='google-oauth-btn' href='{_esc(auth_url)}' target='_self'>"
+                    f"<a class='google-oauth-btn' href='{_esc(auth_url)}' target='_top'>"
                     f"{GOOGLE_G_SVG}<span>Continue with Google</span></a>",
                     unsafe_allow_html=True,
                 )
