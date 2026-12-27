@@ -450,6 +450,24 @@ def _build_artwork(name: str, uid: str) -> str:
             f"<path d='M47 35 A15.5 15.5 0 0 1 19.5 43' fill='none' stroke='{iv}' stroke-width='4.2' stroke-linecap='round'/>"
             f"<polygon points='15.5,39.5 18,49.5 26,42.5' fill='{iv}'/>"
         ),
+        # 37. Idea Bridge Pro / Revenue — 3D Sculpted Royal Gold Crown with Ruby Gem
+        "crown": (
+            f"<polygon points='13,44 10,22 22.5,31 32,16 41.5,31 54,22 51,44' fill='{gh}' stroke='#FFFCEB' stroke-width='1.7' stroke-linejoin='round'/>"
+            f"<rect x='13' y='44' width='38' height='6.5' rx='2.6' fill='{iv}' stroke='{g}' stroke-width='1.8'/>"
+            f"<circle cx='32' cy='14.5' r='3.2' fill='#FFF7DE'/>"
+            f"<circle cx='10.5' cy='20.5' r='2.5' fill='#FFF7DE'/>"
+            f"<circle cx='53.5' cy='20.5' r='2.5' fill='#FFF7DE'/>"
+            f"<polygon points='32,30 36,35.5 32,41 28,35.5' fill='{rb}' stroke='#FFF7DE' stroke-width='1.2'/>"
+        ),
+        # 38. Submission-Ready FYP Proposal & Viva Pack — 3D Document with Ribbon Seal
+        "proposal": (
+            f"<rect x='14' y='11' width='32' height='41' rx='5' fill='{iv}' stroke='{g}' stroke-width='2.1'/>"
+            f"<rect x='19.5' y='19' width='21' height='2.8' rx='1.4' fill='#7A1C2E'/>"
+            f"<rect x='19.5' y='25.5' width='18' height='2.2' rx='1.1' fill='#7A1C2E' opacity='0.65'/>"
+            f"<rect x='19.5' y='31.5' width='14' height='2.2' rx='1.1' fill='#7A1C2E' opacity='0.45'/>"
+            f"<circle cx='44.5' cy='41.5' r='9' fill='{gh}' stroke='#FFFCEB' stroke-width='1.8'/>"
+            f"<polyline points='40.3,41.8 43.3,44.8 49,38.5' fill='none' stroke='#5E1023' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/>"
+        ),
     }
     return artworks.get(name, artworks["finder"])
 
