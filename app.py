@@ -937,10 +937,14 @@ def _secret_opt(name: str) -> str:
 
 
 @st.cache_resource(show_spinner=False)
-def get_conn():
-    db_url = _secret_opt(db.DATABASE_URL_ENV)
+def _get_conn_for_url(db_url: str):
     db.init_db(database_url=db_url)
     return db.connect(database_url=db_url)
+
+
+def get_conn():
+    db_url = _secret_opt(db.DATABASE_URL_ENV) or os.environ.get(db.DATABASE_URL_ENV, "").strip()
+    return _get_conn_for_url(db_url)
 
 
 @st.cache_resource(show_spinner="Loading the Sentence-Transformer model ...")
