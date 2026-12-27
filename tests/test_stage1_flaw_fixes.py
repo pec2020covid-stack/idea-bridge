@@ -59,3 +59,27 @@ def test_verified_mcs_faculty_align_with_real_specializations():
     # Syed Hasnain Kabir (F085): official MCS profile is Differentially Private Encrypted Image Retrieval / Bi-LSTM NLP
     res_priv = match_faculty(fac, "Differentially private encrypted-domain image retrieval masked modeling abstractive summarization", top_k=5, active_only=True)
     assert "F085" in set(res_priv["results"]["faculty_id"])
+
+
+def test_program_switch_isolates_saved_course_records(tmp_path):
+    """Switching degree from EE to SE must NOT leak saved EE courses into the SE audit."""
+    from pathlib import Path
+    from src import database as db
+
+    fixtures = Path(__file__).resolve().parent / "fixtures"
+    db_path = tmp_path / "prog_switch.db"
+    db.init_db(db_path, data_dir=fixtures)
+    conn = db.connect(db_path)
+    try:
+        u, _ = db.find_or_create_google_student(conn, "switch.test@mcs.edu.pk", "Switch Test", "sub_sw1", program="EE")
+        sid = u["anon_student_id"]
+        db.upsert_course_record(conn, sid, "EE", "EE-100", "passed", "A", 1, 1)
+        assert db.has_custom_course_records(conn, sid, program="EE") is True
+        assert db.has_custom_course_records(conn, sid, program="SE") is False
+
+        ee_recs = db.get_effective_student_records(conn, u, sid, None, program="EE")
+        se_recs = db.get_effective_student_records(conn, u, sid, None, program="SE")
+        assert len(ee_recs) == 1 and ee_recs.iloc[0]["course_code"] == "EE-100"
+        assert se_recs.empty
+    finally:
+        conn.close()

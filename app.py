@@ -1440,7 +1440,7 @@ def skill_names_for(sid):
 
 
 def student_audit(sid, program, requesting_user):
-    records = db.get_effective_student_records(conn, requesting_user, sid, C["demo_students"])
+    records = db.get_effective_student_records(conn, requesting_user, sid, C["demo_students"], program=program)
     courses = filter_by_program(C["courses"], program, shared=())
     prereqs = filter_by_program(C["prerequisites"], program, shared=())
     req = C["degree_requirements"].set_index("program").loc[program]
@@ -1455,7 +1455,7 @@ def page_home():
     disp_name = u.get("display_name") or auth_meta.get("display_name") or u["username"]
     prog = prof["program"]
     prog_full = PROGRAM_LABELS.get(prog, prog)
-    records = db.get_effective_student_records(conn, u, sid, C["demo_students"])
+    records = db.get_effective_student_records(conn, u, sid, C["demo_students"], program=prog)
     res, _, _ = student_audit(sid, prog, u)
     gpa_info = compute_estimated_gpa(records, C["courses"], prog)
     levels = db.get_skills(conn, sid)
@@ -1479,8 +1479,19 @@ def page_home():
                 st.session_state.pop("new_recovery_code", None)
                 st.rerun()
 
-    if st.session_state.pop("google_welcome_new", False):
-        st.toast("Google account linked! Click your top-right circular Profile icon anytime to set your degree, semester & skills.")
+    if st.session_state.get("google_welcome_new"):
+        with st.container(key="glass_gwelcome"):
+            st.info(
+                ":material/verified: **Welcome to Idea Bridge!** Your Google account is linked permanently. "
+                "Your profile starts on **EE · Semester 5** by default — pick your exact MCS degree (**EE / SE / IS**), "
+                "semester, and skills so FYP Finder and Degree Audit personalize for you."
+            )
+            gw1, gw2, _ = st.columns([2.0, 1.5, 2.5])
+            gw1.button(":material/person: Set My Degree & Semester →", key="home_gwelcome_prof", type="primary",
+                       on_click=go, args=("My Profile",))
+            if gw2.button("Dismiss", key="home_gwelcome_dismiss"):
+                st.session_state.pop("google_welcome_new", None)
+                st.rerun()
 
     st.markdown(
         f"<div class='home-hero-text'><h2>Welcome back, {_esc(disp_name)}</h2>"
@@ -1585,7 +1596,7 @@ def page_profile():
     sid, prof = current_student()
     u = st.session_state.user
     prog = prof["program"]
-    records = db.get_effective_student_records(conn, u, sid, C["demo_students"])
+    records = db.get_effective_student_records(conn, u, sid, C["demo_students"], program=prog)
     res_audit, prog_courses_audit, _ = student_audit(sid, prog, u)
     gpa_info = compute_estimated_gpa(records, C["courses"], prog)
     current = db.get_skills(conn, sid)
@@ -1771,7 +1782,7 @@ def page_profile():
                 ["semester_offered", "course_code"]
             ).reset_index(drop=True)
             eff = records
-            has_custom = db.has_custom_course_records(conn, sid)
+            has_custom = db.has_custom_course_records(conn, sid, program=prog)
             is_real = db.is_real_student_id(conn, sid)
 
             if has_custom:
@@ -1850,13 +1861,13 @@ def page_profile():
                     st.error(str(e))
             if has_custom and not is_real:
                 if cb2.button(":material/undo: Reset to demo transcript", key="btn_reset_courses"):
-                    db.clear_course_records(conn, sid)
+                    db.clear_course_records(conn, sid, program=prog)
                     st.toast("Reverted to seeded demo transcript.")
                     st.rerun()
             elif has_custom:
                 if cb2.button(":material/delete: Clear all courses", key="btn_clear_courses"):
-                    db.clear_course_records(conn, sid)
-                    st.toast("Course records cleared.")
+                    db.clear_course_records(conn, sid, program=prog)
+                    st.toast(f"{prog} course records cleared.")
                     st.rerun()
             cb3.button(":material/explore: Go to FYP Finder", key="btn_go_finder", on_click=go, args=("FYP Finder",))
 
@@ -1938,7 +1949,23 @@ def page_profile():
             if projects.empty:
                 st.caption("No projects or certificates added yet - that is fine, this section is optional.")
             else:
-                st.dataframe(projects[["title", "technologies", "skills_demonstrated", "url"]], hide_index=True)
+                st.dataframe(
+                    projects[["title", "technologies", "skills_demonstrated", "url"]],
+                    hide_index=True,
+                    column_config={"url": st.column_config.LinkColumn("Link")},
+                )
+                proj_opts = {int(r.project_id): f"{r.title} ({r.technologies or 'no tech listed'})" for r in projects.itertuples()}
+                rm_c1, rm_c2 = st.columns([3.5, 1.3], vertical_alignment="bottom")
+                rm_pid = rm_c1.selectbox(
+                    "Remove a project / certificate",
+                    [None] + list(proj_opts.keys()),
+                    format_func=lambda pid: "Select a project to remove..." if pid is None else proj_opts[pid],
+                    key="prof_rm_proj_sel",
+                )
+                if rm_pid is not None and rm_c2.button(":material/delete: Delete project", key="prof_rm_proj_btn", width="stretch"):
+                    db.delete_project(conn, int(rm_pid), sid)
+                    st.toast("Project deleted.")
+                    st.rerun()
 
             st.divider()
             section_hdr_3d("star", "Saved Items (Ideas, Papers &amp; Faculty)")
@@ -3613,11 +3640,11 @@ def page_recommend(embedded: bool = False):
         return
     sid, prof = current_student()
     program = prof["program"]
-    records = db.get_effective_student_records(conn, u, sid, C["demo_students"])
+    records = db.get_effective_student_records(conn, u, sid, C["demo_students"], program=program)
     niches = compute_niches(records, C["courses"], C["course_skill_map"], C["skills"], program)
     if niches.empty or niches.courses_counted.sum() == 0:
         st.info("No completed courses are on your record yet, so there is no niche to work from. "
-                "Add your completed courses & grades on **My Profile → My Courses & Grades**, or use FYP Discovery / Check My FYP.")
+                "Add your completed courses & grades on **My Profile → Edit Courses & Grades**, or search all 360 FYPs.")
         st.button(":material/menu_book: Enter my courses & grades", on_click=go, args=("My Profile",))
         return
     st.subheader("Your strongest niches")
@@ -4349,7 +4376,7 @@ def _build_ai_user_context() -> dict:
         try:
             sid, prof = current_student()
             prog = prof["program"]
-            records = db.get_effective_student_records(conn, u, sid, C["demo_students"])
+            records = db.get_effective_student_records(conn, u, sid, C["demo_students"], program=prog)
             res, _, _ = student_audit(sid, prog, u)
             gpa_info = compute_estimated_gpa(records, C["courses"], prog)
             skills_n = len(db.get_skills(conn, sid)) + len(db.list_custom_skills(conn, sid))

@@ -929,8 +929,15 @@ def _clean_course_row(program: str, course_code: str, status: str, grade: str, a
     return code, program, st_clean, g_clean, att, sem
 
 
-def list_course_records(conn, sid: str) -> pd.DataFrame:
+def list_course_records(conn, sid: str, program: str = "") -> pd.DataFrame:
     conn.execute(COURSE_RECORDS_SQL)
+    if program:
+        return _read_df(
+            conn,
+            "SELECT record_id, anon_student_id, program, course_code, status, grade, attempt, semester_taken, updated_at "
+            "FROM student_course_records WHERE anon_student_id=? AND program=? ORDER BY semester_taken, course_code, attempt",
+            (sid, program),
+        )
     return _read_df(
         conn,
         "SELECT record_id, anon_student_id, program, course_code, status, grade, attempt, semester_taken, updated_at "
@@ -939,8 +946,13 @@ def list_course_records(conn, sid: str) -> pd.DataFrame:
     )
 
 
-def has_custom_course_records(conn, sid: str) -> bool:
+def has_custom_course_records(conn, sid: str, program: str = "") -> bool:
     conn.execute(COURSE_RECORDS_SQL)
+    if program:
+        return conn.execute(
+            "SELECT COUNT(*) FROM student_course_records WHERE anon_student_id=? AND program=?",
+            (sid, program),
+        ).fetchone()[0] > 0
     return conn.execute("SELECT COUNT(*) FROM student_course_records WHERE anon_student_id=?", (sid,)).fetchone()[0] > 0
 
 
@@ -1010,24 +1022,31 @@ def delete_course_record(conn, record_id: int, sid: str) -> None:
     conn.commit()
 
 
-def clear_course_records(conn, sid: str) -> None:
+def clear_course_records(conn, sid: str, program: str = "") -> None:
     conn.execute(COURSE_RECORDS_SQL)
-    conn.execute("DELETE FROM student_course_records WHERE anon_student_id=?", (sid,))
+    if program:
+        conn.execute("DELETE FROM student_course_records WHERE anon_student_id=? AND program=?", (sid, program))
+    else:
+        conn.execute("DELETE FROM student_course_records WHERE anon_student_id=?", (sid,))
     conn.commit()
 
 
-def get_effective_student_records(conn, user: dict, target_student_id: str, demo_records: pd.DataFrame) -> pd.DataFrame:
-    """Return a student's active academic records (SQLite custom records if saved, else demo CSV for demo users).
+def get_effective_student_records(conn, user: dict, target_student_id: str, demo_records: pd.DataFrame, program: str = "") -> pd.DataFrame:
+    """Return a student's active academic records (saved personal records if present, else demo CSV for demo users).
+    When `program` is provided, scopes records strictly to that MCS degree so switching EE/SE/IS never leaks old courses.
     Always enforces role-based privacy via check_access first.
     """
     check_access(user, target_student_id)
     if user["role"] == "advisor" and is_real_student_id(conn, target_student_id):
         raise AccessDenied("Access denied: advisor accounts may only view authorized demo students.")
-    saved = list_course_records(conn, target_student_id)
+    saved = list_course_records(conn, target_student_id, program=program)
     if not saved.empty:
         return saved[RECORD_COLS].reset_index(drop=True)
     if is_real_student_id(conn, target_student_id):
         return pd.DataFrame(columns=RECORD_COLS)
     if demo_records is None or demo_records.empty:
         return pd.DataFrame(columns=RECORD_COLS)
-    return demo_records[demo_records.anon_student_id == target_student_id].reset_index(drop=True)
+    sub = demo_records[demo_records.anon_student_id == target_student_id]
+    if program and "program" in sub.columns:
+        sub = sub[sub.program == program]
+    return sub.reset_index(drop=True)
