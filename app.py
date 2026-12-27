@@ -25,9 +25,6 @@ from src.career_matching import (EVIDENCE_BY_CATEGORY, LEVELS, build_skill_roadm
 from src.custom_fyp_validator import ALT_MODES, EXAMPLE_CUSTOM_IDEAS, extract_custom_idea_skills, validate_custom_idea
 from src.data_loader import DISCLAIMERS, PROGRAM_LABELS, PROGRAMS, ROOT, DataError, filter_by_program, load_csv, split_list
 from src.degree_audit import blocked_table, build_prerequisite_graph, eligible_table, run_audit
-from src.demo_survey import (DEMO_MODE_ENV, DEMO_SECONDS_ENV, demo_duration_seconds, demo_survey_mode_enabled,
-                             list_demo_feedback, render_demo_countdown_bar, render_demo_survey_page,
-                             render_live_feedback_dashboard)
 from src.domain_classifier import load_model, predict_domain
 from src.faculty_matching import draft_faculty_email, match_faculty, prepare_faculty
 from src.google_auth import (build_google_auth_url, exchange_google_code, get_google_oauth_config,
@@ -153,7 +150,6 @@ TAB_ICON_GROUPS = {
     "tabs_audit": ["check_ok", "blocked", "bottleneck", "courses", "dag_graph"],
     "tabs_papers": ["papers", "dataset"],
     "tabs_admin": ["audit", "grad_cap", "idea_bulb", "courses", "health"],
-    "tabs_admin_demo": ["star", "audit", "grad_cap", "idea_bulb", "courses", "health"],
     "tabs_market_check": ["edit_doc", "folder"],
     "tabs_jobhunt": ["jobs", "career", "cv_doc", "trends"],
     "tabs_finder": ["jobs", "search"],
@@ -2646,25 +2642,13 @@ def page_admin():
     page_title_3d("projects", "Admin Overview &amp; Catalog Management")
     st.caption("Admins view aggregate student metrics only (individual student records stay locked) and can verify/edit "
                "MCS faculty profiles, FYP catalogs, and batch courses with automatic validation.")
-    show_demo_fb = demo_survey_mode_enabled(_secret_opt(DEMO_MODE_ENV)) or (not list_demo_feedback(conn).empty)
-    if show_demo_fb:
-        t_fb, t_over, t_fac, t_fyp, t_crs, t_health = st.tabs([
-            "Live Demo Feedback",
-            "Overview (Aggregates)",
-            "Verify & Edit Faculty",
-            "Manage FYP Ideas",
-            "Manage MCS Courses",
-            "Catalog Health",
-        ], key="tabs_admin_demo", on_change="rerun")
-    else:
-        t_fb = None
-        t_over, t_fac, t_fyp, t_crs, t_health = st.tabs([
-            "Overview (Aggregates)",
-            "Verify & Edit Faculty",
-            "Manage FYP Ideas",
-            "Manage MCS Courses",
-            "Catalog Health",
-        ], key="tabs_admin", on_change="rerun")
+    t_over, t_fac, t_fyp, t_crs, t_health = st.tabs([
+        "Overview (Aggregates)",
+        "Verify & Edit Faculty",
+        "Manage FYP Ideas",
+        "Manage MCS Courses",
+        "Catalog Health",
+    ], key="tabs_admin", on_change="rerun")
 
     def _refresh_app_catalogs():
         load_catalogs.clear()
@@ -2706,10 +2690,6 @@ def page_admin():
             st.session_state.admin_unlocked = True
             st.rerun()
         return False
-
-    if t_fb is not None and t_fb.open:
-        with t_fb:
-            render_live_feedback_dashboard(conn)
 
     if t_over.open:
         with t_over:
@@ -4135,40 +4115,6 @@ PAGES = {
                 "Faculty Matching": page_faculty, "Saved Items": page_saved, "About & Data": page_about},
     "admin": {"Admin Overview": page_admin, "Market Trends": page_market, "About & Data": page_about},
 }
-
-def _render_owner_admin_unlock():
-    """Owner-only Admin login form shown discreetly at the bottom of the Demo Survey page."""
-    has_pw = bool(configured_admin_password(_secret_opt(ADMIN_PASSWORD_ENV)))
-    if has_pw:
-        with st.form("demo_owner_admin_form"):
-            pw = st.text_input("Admin password", type="password", key="demo_owner_pw")
-            if st.form_submit_button("Sign in as Admin & View Live Feedback"):
-                ok, msg = verify_admin_password(pw, _secret_opt(ADMIN_PASSWORD_ENV))
-                if ok:
-                    st.session_state.user = db.get_user(conn, "admin_demo")
-                    st.session_state.admin_unlocked = True
-                    st.session_state.demo_survey_open = False
-                    st.session_state.page = "Admin Overview"
-                    st.rerun()
-                else:
-                    st.error(msg)
-    else:
-        if st.button("Open Admin Live Feedback Dashboard", key="demo_owner_local_adm"):
-            st.session_state.user = db.get_user(conn, "admin_demo")
-            st.session_state.demo_survey_open = False
-            st.session_state.page = "Admin Overview"
-            st.rerun()
-
-
-_demo_active = demo_survey_mode_enabled(_secret_opt(DEMO_MODE_ENV), st.query_params.get("demo", ""))
-_is_admin_user = st.session_state.get("user", {}).get("role") == "admin"
-
-if _demo_active and not _is_admin_user:
-    _demo_secs = demo_duration_seconds(_secret_opt(DEMO_SECONDS_ENV))
-    if render_demo_countdown_bar(_demo_secs):
-        inject_theme(hero_bg=True)
-        render_demo_survey_page(conn, _logo_markup, admin_unlock_fn=_render_owner_admin_unlock)
-        st.stop()
 
 if "user" not in st.session_state:
     page_login()
