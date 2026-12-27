@@ -39,8 +39,6 @@ from src.skill_mapper import suggest_niche
 from src.niche_engine import compute_estimated_gpa, compute_niches
 from src.market_engine import precompute_market_lookup, score_idea_market, score_role_market
 from src.market_refresh import is_snapshot_stale, refresh_live_market, start_background_refresh_if_stale
-from src.monetization import (PRO_GATING_ENV, PRO_PRICE_PKR_ENV, configured_pro_price_pkr, get_user_subscription,
-                              is_user_pro, render_admin_revenue_dashboard, render_pro_upgrade_panel)
 from src.proposal_generator import generate_fyp_proposal_pack
 
 ASSETS_DIR = ROOT / "assets"
@@ -152,7 +150,7 @@ TAB_ICON_GROUPS = {
     "tabs_profile": ["grad_cap", "skills", "audit", "courses", "projects"],
     "tabs_audit": ["check_ok", "blocked", "bottleneck", "courses", "dag_graph"],
     "tabs_papers": ["papers", "dataset"],
-    "tabs_admin": ["audit", "grad_cap", "idea_bulb", "courses", "health", "crown"],
+    "tabs_admin": ["audit", "grad_cap", "idea_bulb", "courses", "health"],
     "tabs_market_check": ["edit_doc", "folder"],
     "tabs_jobhunt": ["jobs", "career", "cv_doc", "trends"],
     "tabs_finder": ["jobs", "search"],
@@ -1056,10 +1054,6 @@ def save(item_type, item_id, label):
     st.toast("Saved" if added else "Already in your saved items")
 
 
-def _user_has_pro() -> bool:
-    return is_user_pro(conn, st.session_state.get("user"), _secret_opt(PRO_GATING_ENV))
-
-
 def _handle_google_oauth_callback():
     """Complete Google OAuth 2.0 redirect callback if ?code=... is present in URL."""
     qp = st.query_params
@@ -1597,23 +1591,6 @@ def page_profile():
                     db.update_profile(conn, sid, program, interests, safe_pref, semester=int(semester), batch=batch)
                     st.success("Profile saved.")
                     st.rerun()
-
-            st.divider()
-            sub_now = get_user_subscription(conn, u["user_id"])
-            if sub_now:
-                st.success(
-                    f":material/verified: **Idea Bridge Pro Active** ({sub_now['plan']}) — "
-                    f"Valid until **{sub_now['expires_at'] or 'Unlimited'}** · Key: `{sub_now['license_code']}`"
-                )
-            else:
-                render_pro_upgrade_panel(
-                    conn,
-                    u,
-                    feature_name="Idea Bridge Pro Pass",
-                    secret_getter=_secret_opt,
-                    icon_3d_fn=icon_3d,
-                    key_prefix="prof_pro",
-                )
 
             st.divider()
             with st.expander(":material/lock: Account Security (Change Password & Recovery Code)"):
@@ -2256,8 +2233,6 @@ def render_project_manual(manual: dict, key_prefix: str, compact: bool = False):
             sk_parts.append(f"**:material/handyman: Listed tools:** {', '.join(manual['listed_tools'][:10])}")
         st.markdown("  \n".join(sk_parts))
 
-    has_pro = _user_has_pro()
-
     # --- HARDWARE MANUAL (Hardware or Both) ---
     hw_df = manual["hardware_components"]
     if ptype in ("Hardware", "Both") and not hw_df.empty:
@@ -2272,11 +2247,8 @@ def render_project_manual(manual: dict, key_prefix: str, compact: bool = False):
             width="stretch",
         )
         st.markdown("**Step-by-Step Hardware Build & Lab Testing Manual**")
-        hw_steps_show = manual["hardware_steps"] if has_pro else manual["hardware_steps"][:2]
-        for step in hw_steps_show:
+        for step in manual["hardware_steps"]:
             st.markdown(f"- {step}")
-        if not has_pro and len(manual["hardware_steps"]) > 2:
-            st.caption(f"+ {len(manual['hardware_steps']) - 2} more step-by-step hardware assembly & calibration steps unlocked with Idea Bridge Pro.")
         if manual["safety_text"]:
             st.warning(f"**Hardware Safety:** {manual['safety_text']}", icon=":material/warning:")
 
@@ -2291,56 +2263,37 @@ def render_project_manual(manual: dict, key_prefix: str, compact: bool = False):
             "how_to_use": "How Coding Is Done",
         })
         st.dataframe(layers_df, hide_index=True, width="stretch")
-        if has_pro:
-            if compact:
+        if compact:
+            st.markdown("**Recommended Code Folder Structure**")
+            st.code(sw["folder_tree"], language="text")
+            st.markdown("**Step-by-Step Coding & Verification Workflow**")
+            for step in sw["steps"]:
+                st.markdown(f"- {step}")
+        else:
+            c_tree, c_steps = st.columns([1.05, 1.35])
+            with c_tree:
                 st.markdown("**Recommended Code Folder Structure**")
                 st.code(sw["folder_tree"], language="text")
+            with c_steps:
                 st.markdown("**Step-by-Step Coding & Verification Workflow**")
                 for step in sw["steps"]:
                     st.markdown(f"- {step}")
-            else:
-                c_tree, c_steps = st.columns([1.05, 1.35])
-                with c_tree:
-                    st.markdown("**Recommended Code Folder Structure**")
-                    st.code(sw["folder_tree"], language="text")
-                with c_steps:
-                    st.markdown("**Step-by-Step Coding & Verification Workflow**")
-                    for step in sw["steps"]:
-                        st.markdown(f"- {step}")
-        else:
-            st.markdown("**Preview — First 2 Coding Workflow Steps**")
-            for step in sw["steps"][:2]:
-                st.markdown(f"- {step}")
-            st.caption(f"+ Copy-ready folder structure and {max(len(sw['steps']) - 2, 0)} more implementation & testing steps unlocked with Idea Bridge Pro.")
 
     # --- INTEGRATION GUIDE (Both only) ---
     if ptype == "Both" and manual["integration"]:
-        if has_pro:
-            st.markdown("#### :material/hub: Hardware ↔ Software Integration Guide")
-            for heading, detail in manual["integration"]:
-                st.markdown(f"- **{heading}:** {detail}")
-        else:
-            st.caption("Hardware ↔ Software Integration Bridge & protocol architecture unlocked with Idea Bridge Pro.")
+        st.markdown("#### :material/hub: Hardware ↔ Software Integration Guide")
+        for heading, detail in manual["integration"]:
+            st.markdown(f"- **{heading}:** {detail}")
 
     safe_slug = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in key_prefix)[:48]
-    if has_pro:
-        st.download_button(
-            "Download Build & Coding Manual (.md)",
-            data=manual["markdown"],
-            file_name=f"fyp_build_manual_{safe_slug}.md",
-            mime="text/markdown",
-            icon=":material/download:",
-            key=f"{key_prefix}_dl_manual",
-        )
-    else:
-        render_pro_upgrade_panel(
-            conn,
-            st.session_state.get("user"),
-            feature_name="Full Build & Coding Manual + Downloadable .md",
-            secret_getter=_secret_opt,
-            icon_3d_fn=icon_3d,
-            key_prefix=f"{key_prefix}_pro",
-        )
+    st.download_button(
+        "Download Build & Coding Manual (.md)",
+        data=manual["markdown"],
+        file_name=f"fyp_build_manual_{safe_slug}.md",
+        mime="text/markdown",
+        icon=":material/download:",
+        key=f"{key_prefix}_dl_manual",
+    )
 
 
 def render_proposal_pack_section(
@@ -2355,7 +2308,7 @@ def render_proposal_pack_section(
     need_skills: list,
     key_prefix: str,
 ) -> None:
-    """Render the Submission-Ready FYP Proposal & Viva Defense Pack (Pro feature with free preview)."""
+    """Render the Submission-Ready FYP Proposal & Viva Defense Pack (16-week plan + 5 Viva Q&As)."""
     section_hdr_3d("proposal", "Submission-Ready FYP Proposal &amp; Viva Defense Pack")
     u = st.session_state.get("user", {})
     prog = program_for_user()
@@ -2378,89 +2331,24 @@ def render_proposal_pack_section(
         have_skills=have_skills,
         need_skills=need_skills,
     )
-    has_pro = _user_has_pro()
-    if has_pro:
-        st.success(":material/verified: **Pro Unlocked** — 16-week FYP-I/FYP-II schedule, full methodology, and 5 Viva Defense Q&A frameworks ready to download.")
-        t_sched, t_viva, t_doc = st.tabs(["16-Week Timeline", "5 Viva Defense Q&A", "Full Proposal Preview"])
-        with t_sched:
-            st.dataframe(pd.DataFrame(pack["timeline"], columns=["Phase", "Milestone", "Expected Deliverable"]), hide_index=True, width="stretch")
-        with t_viva:
-            for idx, (q, a) in enumerate(pack["viva_qa"], 1):
-                st.markdown(f"**Q{idx}. {q}**  \n*Framework:* {a}")
-        with t_doc:
-            st.markdown(pack["markdown"])
-        slug = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in key_prefix)[:42]
-        st.download_button(
-            "Download FYP Proposal & Viva Pack (.md)",
-            data=pack["markdown"],
-            file_name=f"FYP_Proposal_Pack_{slug}.md",
-            mime="text/markdown",
-            icon=":material/download:",
-            type="primary",
-            key=f"{key_prefix}_dl_prop",
-        )
-    else:
-        st.caption("Preview — First 3 phases of your tailored 16-week FYP-I & FYP-II schedule + 1 sample Viva Defense question:")
-        st.dataframe(pd.DataFrame(pack["timeline"][:3], columns=["Phase", "Milestone", "Expected Deliverable"]), hide_index=True, width="stretch")
-        q0, a0 = pack["viva_qa"][0]
-        st.info(f"**Sample Defense Question:** {q0}  \n*Answer framework:* {a0}")
-        render_pro_upgrade_panel(
-            conn,
-            u,
-            feature_name="Complete FYP Proposal Document & 5 Viva Defense Q&A Pack",
-            secret_getter=_secret_opt,
-            icon_3d_fn=icon_3d,
-            key_prefix=f"{key_prefix}_prop_pro",
-        )
-
-
-def page_pro_pass():
-    page_title_3d("crown", "Idea Bridge Pro Pass")
-    u = st.session_state.user
-    price = configured_pro_price_pkr(_secret_opt(PRO_PRICE_PKR_ENV))
-    sub = get_user_subscription(conn, u["user_id"])
-    if sub:
-        st.success(
-            f":material/verified: **Your Pro Pass is Active!** ({sub['plan']}) — "
-            f"Valid until **{sub['expires_at'] or 'Unlimited'}** · Key: `{sub['license_code']}`"
-        )
-        st.markdown(
-            "Every Pro feature is unlocked across your account:\n"
-            "- Complete Hardware, Software & Combined **Build & Coding Manuals** + `.md` Downloads\n"
-            "- **1-Click FYP Proposal & Viva Defense Pack Generator** (16-week schedule + 5 committee Q&As)\n"
-            "- **ATS CV / Resume Downloads** inside Job Hunt"
-        )
-        st.button("← Back to Home", type="primary", on_click=go, args=("Home",))
-    else:
-        c1, c2 = st.columns(2)
-        with c1:
-            with st.container(border=True):
-                st.markdown("### Free Plan — PKR 0")
-                st.markdown(
-                    "- Full **FYP Finder** (360 MCS archive + curated projects)\n"
-                    "- **Market & Idea Check** (Global + Pakistan demand & employers)\n"
-                    "- **136-Credit DAG Degree Audit & Estimated CGPA**\n"
-                    "- **60 MCS Professors** + Approach Email Drafts\n"
-                    "- **3,190+ Offline Papers** & 4-Week Skill Roadmap"
-                )
-        with c2:
-            with st.container(border=True):
-                st.markdown(f"### Idea Bridge Pro — PKR {price:,} / Semester")
-                st.markdown(
-                    "- Everything in Free, **PLUS:**\n"
-                    "- **Complete Hardware / Software / Combined Build & Coding Manuals** + `.md` export\n"
-                    "- **1-Click Submission-Ready FYP Proposal & 16-Week Timeline Generator**\n"
-                    "- **Viva & Proposal Defense Q&A Frameworks** tailored to your project\n"
-                    "- **Downloadable ATS CV Sections** from your live Profile"
-                )
-        render_pro_upgrade_panel(
-            conn,
-            u,
-            feature_name="All Idea Bridge Pro Features (6 Months)",
-            secret_getter=_secret_opt,
-            icon_3d_fn=icon_3d,
-            key_prefix="pro_page",
-        )
+    t_sched, t_viva, t_doc = st.tabs(["16-Week Timeline", "5 Viva Defense Q&A", "Full Proposal Preview"])
+    with t_sched:
+        st.dataframe(pd.DataFrame(pack["timeline"], columns=["Phase", "Milestone", "Expected Deliverable"]), hide_index=True, width="stretch")
+    with t_viva:
+        for idx, (q, a) in enumerate(pack["viva_qa"], 1):
+            st.markdown(f"**Q{idx}. {q}**  \n*Framework:* {a}")
+    with t_doc:
+        st.markdown(pack["markdown"])
+    slug = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in key_prefix)[:42]
+    st.download_button(
+        "Download FYP Proposal & Viva Pack (.md)",
+        data=pack["markdown"],
+        file_name=f"FYP_Proposal_Pack_{slug}.md",
+        mime="text/markdown",
+        icon=":material/download:",
+        type="primary",
+        key=f"{key_prefix}_dl_prop",
+    )
 
 
 def render_idea_card(r, student_skills, key_prefix):
@@ -2880,13 +2768,12 @@ def page_admin():
     page_title_3d("projects", "Admin Overview &amp; Catalog Management")
     st.caption("Admins view aggregate student metrics only (individual student records stay locked) and can verify/edit "
                "MCS faculty profiles, FYP catalogs, and batch courses with automatic validation.")
-    t_over, t_fac, t_fyp, t_crs, t_health, t_rev = st.tabs([
+    t_over, t_fac, t_fyp, t_crs, t_health = st.tabs([
         "Overview (Aggregates)",
         "Verify & Edit Faculty",
         "Manage FYP Ideas",
         "Manage MCS Courses",
         "Catalog Health",
-        "Pro & Revenue",
     ], key="tabs_admin", on_change="rerun")
 
     def _refresh_app_catalogs():
@@ -3184,10 +3071,6 @@ def page_admin():
                              columns=["Code", "Program", "Courses"]),
                 hide_index=True,
             )
-
-    if t_rev.open:
-        with t_rev:
-            render_admin_revenue_dashboard(conn, _secret_opt)
 
 
 def page_about():
@@ -3985,20 +3868,10 @@ def page_job_hunt():
         cv = generate_cv_sections(prof, levels, C["skills"], custom_df, projects_df,
                                   progress_pct=res_audit.progress_pct, saved_ideas=saved_ideas)
         st.markdown(cv["full_markdown"])
-        if _user_has_pro():
-            st.download_button(":material/download: Download CV sections (.md)", data=cv["full_markdown"],
-                               file_name=f"CV_{sid}.md", mime="text/markdown")
-            with st.expander("Copy raw Markdown"):
-                st.code(cv["full_markdown"], language="markdown")
-        else:
-            render_pro_upgrade_panel(
-                conn,
-                st.session_state.user,
-                feature_name="Downloadable ATS CV & Raw Markdown Export",
-                secret_getter=_secret_opt,
-                icon_3d_fn=icon_3d,
-                key_prefix="jh_cv_pro",
-            )
+        st.download_button(":material/download: Download CV sections (.md)", data=cv["full_markdown"],
+                           file_name=f"CV_{sid}.md", mime="text/markdown")
+        with st.expander("Copy raw Markdown"):
+            st.code(cv["full_markdown"], language="markdown")
 
     with t4:
         apps = db.list_job_applications(conn, sid)
@@ -4269,8 +4142,8 @@ def render_top_navbar(user_obj: dict):
         initials = _user_initials(disp)
 
         if cur_page == "Home":
-            # Clean uncluttered top bar: refined Brand + real logo on left, Pro badge + circular Profile emblem on right
-            c_left, c_pro, c_right = st.columns([6.3, 1.4, 0.9])
+            # Clean uncluttered top bar: refined Brand + real logo on left, iconic circular Profile emblem in top-right corner
+            c_left, c_right = st.columns([7.5, 1.0])
             b64_nav, mime_nav = _find_custom_logo()
             nav_emblem = (
                 f"<img src='data:{mime_nav};base64,{b64_nav}' alt='Idea Bridge' "
@@ -4287,8 +4160,6 @@ def render_top_navbar(user_obj: dict):
                 f"</div>",
                 unsafe_allow_html=True,
             )
-            pro_lbl = "★ Pro Active" if _user_has_pro() else "★ Pro Pass"
-            c_pro.button(pro_lbl, key="nav_pro_btn", width="stretch", on_click=go, args=("Idea Bridge Pro",))
             with c_right:
                 st.button(
                     initials,
@@ -4380,7 +4251,6 @@ PAGES = {
         "Faculty Matching": page_faculty,
         "Saved Items": page_saved,
         "About & Data": page_about,
-        "Idea Bridge Pro": page_pro_pass,
     },
     "advisor": {"Advisor View": page_advisor, "FYP Discovery": page_fyp, "FYP Idea Detail": page_detail,
                 "Market Trends": page_market, "Papers & Datasets": page_papers,
